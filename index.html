@@ -2251,6 +2251,18 @@
     .partner-map .house-map-status { display: grid; place-items: center; height: 100%; margin: 0; color: var(--muted); font-size: var(--fs-sm); }
     .map-line-icon { display: inline-block; width: 16px; height: 0; border-top: 2px dashed #1f3d2b; }
     .partner-map-chip.links:not(.on) .map-line-icon { opacity: .35; }
+    .partner-map-assign { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 10px; margin-bottom: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--green-soft); }
+    .partner-map-assign label { display: grid; gap: 3px; min-width: 0; }
+    .partner-map-assign .form-label { margin: 0; color: var(--muted); font-size: var(--fs-xs); font-weight: 700; }
+    .partner-map-assign .pma-partner { flex: 1 1 280px; }
+    .partner-map-assign .pma-house { flex: 0 1 220px; }
+    .partner-map-assign select { width: 100%; }
+    .partner-map-assign .primary-btn, .partner-map-assign .secondary-btn { min-height: 36px; white-space: nowrap; }
+    .partner-map-assign .pma-state { flex-basis: 100%; margin: 0; color: var(--muted); font-size: var(--fs-xs); }
+    .partner-map-assign .pma-state strong { color: var(--green-dark, #1f3d2b); }
+    .map-popup-assign { margin-top: 8px; padding: 5px 10px; border: 1px solid #9db9a5; border-radius: var(--r-sm); color: #1f3d2b; background: #e3efe6; font: inherit; font-size: var(--fs-sm); font-weight: 700; cursor: pointer; }
+    .map-popup-assign.remove { border-color: var(--line); color: #6b4b3a; background: white; }
+    @media (max-width: 560px) { .partner-map-assign .pma-house, .partner-map-assign .pma-partner { flex-basis: 100%; } .partner-map-assign button { flex: 1; } }
     .partner-map-note { margin: 8px 0 0; color: var(--muted); font-size: var(--fs-xs); }
     .map-popup span { max-width: 240px; }
     .map-popup-tag { display: inline-block !important; margin-top: 5px !important; padding: 2px 8px; border-radius: var(--r-md); color: #1f3d2b !important; background: #e3efe6; font-weight: 700; }
@@ -5132,6 +5144,8 @@ html.dark .partner-map-chip { background: #1c1c1c; }
 html.dark .partner-map-chip.on { border-color: #505b53; }
 html.dark .partner-map-chip:focus-within { outline: 2px solid #505b53; }
 html.dark .partner-map { background: #272c24; }
+html.dark .partner-map-assign { border-color: #3a423c; background: #1f2621; }
+html.dark .partner-map-assign .pma-state strong { color: #cfe3d5; }
 html.dark .map-popup-tag { color: #cee3d7 !important; background: #232d26; }
 html.dark .map-popup-tag.fav { color: #dcc3a2 !important; background: #362d19; }
 html.dark .tile-count.full { color: #dcc3a2; }
@@ -5663,6 +5677,7 @@ html.dark .house-tile-head { color: color-mix(in srgb, var(--tone) 72%, #f2f2f2)
     <section class="modal partner-map-modal">
       <div class="modal-head"><div><h2 id="partner-map-title">Servicepartner & Ferienhäuser in Schweden</h2><p id="partner-map-subtitle"></p></div><button class="close-btn" type="button" data-close-partner-map aria-label="Schließen">✕</button></div>
       <div class="partner-map-filters" id="partner-map-filters" role="group" aria-label="Auf der Karte anzeigen"></div>
+      <div class="partner-map-assign" id="partner-map-assign" role="group" aria-label="Servicepartner zuordnen"></div>
       <div class="partner-map" id="partner-map"><p class="house-map-status">Karte wird geladen …</p></div>
       <p class="partner-map-note">Standorte nach Ort des Betriebs, nicht nach genauer Adresse. Betriebe ohne Ortsangabe stehen in der Mitte ihrer Region. Ring = deinem Ferienhaus zugeordnet, gestrichelte Linie = Verbindung zum Ferienhaus.</p>
     </section>
@@ -10774,6 +10789,31 @@ ab PRO|from PRO|från PRO
         .catch((error) => { checkout.disabled = false; showToast(`Online-Bezahlung gerade nicht möglich (${error.message}). Schreib uns gern eine E-Mail.`); });
     });
     (() => { try { const flag = new URLSearchParams(location.search).get('checkout'); if (!flag) return; history.replaceState(null, '', location.pathname); setTimeout(() => { showToast(flag === 'success' ? 'Danke! Dein Tarif wird freigeschaltet – das dauert nur einen Moment.' : 'Bezahlung abgebrochen – dein Tarif bleibt unverändert.'); currentPage = 'plans'; render(); setTimeout(loadOrgPlan, 2500); }, 800); } catch (error) { /* optional */ } })();
+    // Ordnet einen Servicepartner einem Ferienhaus zu oder entfernt die Zuordnung (Liste, Karte, Partnerkarten).
+    function toggleProviderAssignment(propertyId, providerId) {
+      if (!propertyId || !providerId) return false;
+      const currentAssignments = servicePartnerAssignments[propertyId] || [];
+      const isAssigned = currentAssignments.includes(providerId);
+      const alreadyCounted = Object.values(servicePartnerAssignments || {}).flat().includes(providerId);
+      if (!isAssigned && !alreadyCounted && !entitlements.within('service_partners', assignedProviderCount())) { upgradeNotice('', { limitKey: 'service_partners', count: assignedProviderCount() }); return false; }
+      const nextMapping = {
+        ...servicePartnerAssignments,
+        [propertyId]: isAssigned
+          ? currentAssignments.filter((id) => id !== providerId)
+          : [...currentAssignments, providerId]
+      };
+      try {
+        localStorage.setItem('stugliv-provider-assignments', JSON.stringify(nextMapping));
+        servicePartnerAssignments = nextMapping;
+        render();
+        showToast(isAssigned ? 'Servicepartner-Zuordnung entfernt.' : 'Servicepartner dem Ferienhaus zugeordnet.');
+        return true;
+      } catch (error) {
+        console.error('Servicepartner-Zuordnung konnte nicht gespeichert werden:', error);
+        showToast('Zuordnung konnte nicht gespeichert werden. Browser-Speicher prüfen.');
+        return false;
+      }
+    }
     const assignedProviderCount = () => new Set(Object.values(servicePartnerAssignments || {}).flat().filter((id) => providerById(id))).size;
     // Kacheln der Startseite: zu jedem Menüpunkt eine Kachel, im Profil frei wählbar (höchstens 10).
     // Reihenfolge wie im Menü; [id, Name, verfügbar?, Hinweis, Gruppe]
@@ -14237,6 +14277,59 @@ ab PRO|from PRO|från PRO
     let partnerMapLayers = {};
     const partnerMapFilter = { house: true, inspection: true, renovation: true, homes: true, assignedOnly: false, favoritesOnly: false, links: true };
     let partnerMapLinks = {};
+    let partnerMapMarkers = new Map();
+    const partnerMapAssign = { propertyId: '', providerId: '' };
+    function partnerMapProperty() {
+      return properties.find((item) => item.id === partnerMapAssign.propertyId) || properties[0] || null;
+    }
+    // Auswahl über der Karte: Ferienhaus und Servicepartner wählen, direkt zuordnen.
+    function renderPartnerMapAssign() {
+      const box = document.getElementById('partner-map-assign');
+      if (!box) return;
+      const property = partnerMapProperty();
+      if (!property) { box.hidden = true; return; }
+      box.hidden = false;
+      partnerMapAssign.propertyId = property.id;
+      const assigned = servicePartnerAssignments[property.id] || [];
+      const distance = (provider) => { const km = providerDistanceKm(provider, property); return Number.isFinite(km) ? km : Infinity; };
+      const groups = [['house', 'Hausservice'], ['inspection', 'Hauskontrolle'], ['renovation', 'Sanierung & Bau']].map(([category, label]) => [label, providers.filter((provider) => (provider.category || 'house') === category).sort((a, b) => Number(assigned.includes(b.id)) - Number(assigned.includes(a.id)) || distance(a) - distance(b) || a.name.localeCompare(b.name, 'de'))]).filter(([, list]) => list.length);
+      if (partnerMapAssign.providerId && !providerById(partnerMapAssign.providerId)) partnerMapAssign.providerId = '';
+      const selected = providerById(partnerMapAssign.providerId);
+      const isAssigned = selected && assigned.includes(selected.id);
+      const option = (provider) => { const km = distance(provider); return `<option value="${escapeHtml(provider.id)}" ${provider.id === partnerMapAssign.providerId ? 'selected' : ''}>${assigned.includes(provider.id) ? '✓ ' : ''}${escapeHtml(provider.name)}${provider.town ? ` · ${escapeHtml(providerPlace(provider).place || provider.town)}` : ''}${Number.isFinite(km) ? ` · ${km} km` : ''}</option>`; };
+      box.innerHTML = `${properties.length > 1 ? `<label class="pma-house"><span class="form-label">Ferienhaus</span><select class="filter-select" data-map-assign-property aria-label="Ferienhaus für die Zuordnung">${properties.map((item) => `<option value="${escapeHtml(item.id)}" ${item.id === property.id ? 'selected' : ''}>${escapeHtml(item.name)}</option>`).join('')}</select></label>` : ''}
+        <label class="pma-partner"><span class="form-label">Servicepartner zuordnen</span><select class="filter-select" data-map-assign-provider aria-label="Servicepartner für die Zuordnung wählen"><option value="">Partner wählen oder auf der Karte antippen …</option>${groups.map(([label, list]) => `<optgroup label="${escapeHtml(label)}">${list.map(option).join('')}</optgroup>`).join('')}</select></label>
+        <button type="button" class="${isAssigned ? 'secondary-btn' : 'primary-btn'}" data-map-assign-toggle ${selected ? '' : 'disabled'}>${isAssigned ? 'Zuordnung entfernen' : `${icon('check')} Zuordnen`}</button>
+        <p class="pma-state">${assigned.length ? `<strong>${assigned.length}</strong> Partner ${escapeHtml(properties.length > 1 ? `„${property.name}“` : 'deinem Ferienhaus')} zugeordnet${isAssigned ? ` · ✓ ${escapeHtml(selected.name)}` : ''}` : `Noch keine Servicepartner ${escapeHtml(properties.length > 1 ? `„${property.name}“` : 'deinem Ferienhaus')} zugeordnet.`}</p>`;
+    }
+    function focusPartnerOnMap(providerId) {
+      const marker = partnerMapMarkers.get(providerId);
+      if (!partnerMap || !marker) return;
+      const provider = providerById(providerId);
+      const category = provider?.category && partnerMapLayers[provider.category] ? provider.category : 'house';
+      if (!partnerMapFilter[category]) {
+        partnerMapFilter[category] = true;
+        const input = document.querySelector(`[data-map-filter="${category}"]`);
+        if (input) { input.checked = true; input.closest('.partner-map-chip')?.classList.add('on'); }
+        applyPartnerMapFilter();
+      }
+      partnerMap.setView(marker.getLatLng(), Math.max(partnerMap.getZoom(), 9), { animate: true });
+      marker.openPopup();
+    }
+    function partnerMapPopupAssign(provider) {
+      const property = partnerMapProperty();
+      if (!property) return '';
+      const isAssigned = (servicePartnerAssignments[property.id] || []).includes(provider.id);
+      const target = properties.length > 1 ? `„${escapeHtml(property.name)}“` : 'deinem Ferienhaus';
+      return `<button type="button" class="map-popup-assign ${isAssigned ? 'remove' : ''}" data-map-popup-assign="${escapeHtml(provider.id)}">${isAssigned ? `Von ${target} entfernen` : (properties.length > 1 ? `${target} zuordnen` : 'Deinem Ferienhaus zuordnen')}</button>`;
+    }
+    function assignFromPartnerMap(providerId) {
+      const property = partnerMapProperty();
+      if (!property || !providerById(providerId)) return;
+      partnerMapAssign.providerId = providerId;
+      if (!toggleProviderAssignment(property.id, providerId)) return;
+      openPartnerMap({ keepView: true });
+    }
     const PARTNER_MAP_KINDS = [['homes', 'Meine Ferienhäuser', 'house'], ['house', 'Hausservice', 'service'], ['inspection', 'Hauskontrolle', 'inspection'], ['renovation', 'Sanierung', 'renovation']];
     function providerMapCoords(provider) {
       const town = String(provider.town || '').toLocaleLowerCase('sv');
@@ -14248,8 +14341,11 @@ ab PRO|from PRO|från PRO
     function renderPartnerMapFilters(counts) {
       document.getElementById('partner-map-filters').innerHTML = `${PARTNER_MAP_KINDS.map(([key, label, dot]) => `<label class="partner-map-chip ${partnerMapFilter[key] ? 'on' : ''}"><input type="checkbox" data-map-filter="${key}" ${partnerMapFilter[key] ? 'checked' : ''}><span class="map-dot ${dot}"></span>${label}<em>${counts[key] || 0}</em></label>`).join('')}<label class="partner-map-chip ${partnerMapFilter.assignedOnly ? 'on' : ''}"><input type="checkbox" data-map-filter="assignedOnly" ${partnerMapFilter.assignedOnly ? 'checked' : ''}>Nur zugeordnete</label><label class="partner-map-chip ${partnerMapFilter.favoritesOnly ? 'on' : ''}" title="${favorites.length ? '' : 'Noch keine Favoriten – mit ☆ in der Liste markieren'}"><input type="checkbox" data-map-filter="favoritesOnly" ${partnerMapFilter.favoritesOnly ? 'checked' : ''}>★ Nur Favoriten<em>${favorites.length}</em></label><label class="partner-map-chip links ${partnerMapFilter.links ? 'on' : ''}"><input type="checkbox" data-map-filter="links" ${partnerMapFilter.links ? 'checked' : ''}><span class="map-line-icon" aria-hidden="true"></span>Verbindungslinien</label>`;
     }
-    async function openPartnerMap() {
+    async function openPartnerMap({ keepView = false } = {}) {
+      const previousView = keepView && partnerMap ? { center: partnerMap.getCenter(), zoom: partnerMap.getZoom() } : null;
+      if (!keepView) partnerMapAssign.propertyId = (currentPage === 'providers' ? providerProperty : currentPage === 'assignedProviders' ? selectedPropertyId : '') || partnerMapAssign.propertyId || properties[0]?.id || '';
       document.getElementById('partner-map-modal').classList.add('open');
+      renderPartnerMapAssign();
       const container = document.getElementById('partner-map');
       let L;
       try { L = await loadLeaflet(); } catch (error) { container.innerHTML = '<p class="house-map-status">Die Karte ist gerade nicht erreichbar. Bitte Internetverbindung prüfen.</p>'; return; }
@@ -14284,6 +14380,7 @@ ab PRO|from PRO|från PRO
       });
       const positions = new Map();
       partnerMapLinks = { house: L.layerGroup(), inspection: L.layerGroup(), renovation: L.layerGroup() };
+      partnerMapMarkers = new Map();
       points.forEach(({ provider, place }) => {
         const assigned = assignedIds.has(provider.id);
         const position = jitter(place.coords);
@@ -14292,8 +14389,10 @@ ab PRO|from PRO|från PRO
         const favorite = favorites.includes(provider.id);
         const marker = L.circleMarker(position, { radius: assigned ? 8 : 6, color: assigned ? '#1f3d2b' : '#ffffff', weight: assigned ? 3 : 1.5, fillColor: colors[provider.category] || colors.house, fillOpacity: 0.95 })
           .bindTooltip(`${favorite ? '★ ' : ''}${escapeHtml(provider.name)}`, { direction: 'top', offset: [0, -6] })
-          .bindPopup(`<div class="map-popup"><strong>${escapeHtml(provider.name)}</strong><span>${escapeHtml(partnerCategoryLabel(provider))}${provider.specialty ? ` · ${escapeHtml(provider.specialty)}` : ''}</span><span>${escapeHtml(provider.town || '')}${place.approximate ? ' (ungefähre Lage)' : ''}${Number.isFinite(nearest) ? ` · ${nearest} km zum Ferienhaus` : ''}</span>${provider.services ? `<span>${escapeHtml(provider.services)}</span>` : ''}${assigned ? '<span class="map-popup-tag">Deinem Ferienhaus zugeordnet</span>' : ''}${favorite ? '<span class="map-popup-tag fav">★ Favorit</span>' : ''}<div class="map-popup-links">${providerContactLinks(provider)}</div></div>`)
+          .bindPopup(`<div class="map-popup"><strong>${escapeHtml(provider.name)}</strong><span>${escapeHtml(partnerCategoryLabel(provider))}${provider.specialty ? ` · ${escapeHtml(provider.specialty)}` : ''}</span><span>${escapeHtml(provider.town || '')}${place.approximate ? ' (ungefähre Lage)' : ''}${Number.isFinite(nearest) ? ` · ${nearest} km zum Ferienhaus` : ''}</span>${provider.services ? `<span>${escapeHtml(provider.services)}</span>` : ''}${assigned ? '<span class="map-popup-tag">Deinem Ferienhaus zugeordnet</span>' : ''}${favorite ? '<span class="map-popup-tag fav">★ Favorit</span>' : ''}<div class="map-popup-links">${providerContactLinks(provider)}</div>${partnerMapPopupAssign(provider)}</div>`)
           .addTo(partnerMapLayers[provider.category] || partnerMapLayers.house);
+        marker.on('click', () => { partnerMapAssign.providerId = provider.id; renderPartnerMapAssign(); });
+        partnerMapMarkers.set(provider.id, marker);
         marker.options.assigned = assigned;
         marker.options.favorite = favorite;
       });
@@ -14308,7 +14407,8 @@ ab PRO|from PRO|från PRO
       });
       applyPartnerMapFilter();
       const all = [...homes.map((entry) => entry.origin.coords), ...points.map((entry) => entry.place.coords)];
-      if (all.length) partnerMap.fitBounds(L.latLngBounds(all), { padding: [30, 30], maxZoom: 9 });
+      if (previousView) partnerMap.setView(previousView.center, previousView.zoom, { animate: false });
+      else if (all.length) partnerMap.fitBounds(L.latLngBounds(all), { padding: [30, 30], maxZoom: 9 });
       else partnerMap.setView([62, 15.5], 5);
       setTimeout(() => partnerMap?.invalidateSize(), 160);
     }
@@ -15105,27 +15205,8 @@ ab PRO|from PRO|från PRO
         render();
       }
       if (action === 'toggle-provider-assignment') {
-        const button = event.target.closest('[data-action]');
-        const { property: propertyId, provider: providerId } = button.dataset;
-        const currentAssignments = servicePartnerAssignments[propertyId] || [];
-        const isAssigned = currentAssignments.includes(providerId);
-        const alreadyCounted = Object.values(servicePartnerAssignments || {}).flat().includes(providerId);
-        if (!isAssigned && !alreadyCounted && !entitlements.within('service_partners', assignedProviderCount())) { upgradeNotice('', { limitKey: 'service_partners', count: assignedProviderCount() }); return; }
-        const nextMapping = {
-          ...servicePartnerAssignments,
-          [propertyId]: isAssigned
-            ? currentAssignments.filter((id) => id !== providerId)
-            : [...currentAssignments, providerId]
-        };
-        try {
-          localStorage.setItem('stugliv-provider-assignments', JSON.stringify(nextMapping));
-          servicePartnerAssignments = nextMapping;
-          render();
-          showToast(isAssigned ? 'Servicepartner-Zuordnung entfernt.' : 'Servicepartner dem Ferienhaus zugeordnet.');
-        } catch (error) {
-          console.error('Servicepartner-Zuordnung konnte nicht gespeichert werden:', error);
-          showToast('Zuordnung konnte nicht gespeichert werden. Browser-Speicher prüfen.');
-        }
+        const { property: propertyId, provider: providerId } = event.target.closest('[data-action]').dataset;
+        toggleProviderAssignment(propertyId, providerId);
         return;
       }
       if (action === 'add-property') openAddChoice();
@@ -15172,9 +15253,15 @@ ab PRO|from PRO|från PRO
       const deleteReturn = event.target.closest('[data-plan-return-delete]');
       if (deleteReturn && window.confirm('Eingelesenen Kontrollplan entfernen? Bereits angelegte Reparaturaufträge bleiben bestehen.')) { persistPlanReturns({ ...planReturns, [inspectionProperty]: planReturnsFor(inspectionProperty).filter((item) => item.id !== deleteReturn.dataset.planReturnDelete) }); render(); return; }
       if (event.target.closest('[data-action="open-partner-map"]')) { openPartnerMap(); return; }
+      const mapAssignToggle = event.target.closest('[data-map-assign-toggle]');
+      if (mapAssignToggle) { if (partnerMapAssign.providerId) assignFromPartnerMap(partnerMapAssign.providerId); return; }
+      const mapPopupAssign = event.target.closest('[data-map-popup-assign]');
+      if (mapPopupAssign) { assignFromPartnerMap(mapPopupAssign.dataset.mapPopupAssign); return; }
       if (event.target.closest('[data-close-partner-map]') || event.target.id === 'partner-map-modal') closePartnerMap();
     });
     document.addEventListener('change', (event) => {
+      if (event.target.matches?.('[data-map-assign-property]')) { partnerMapAssign.propertyId = event.target.value; openPartnerMap({ keepView: true }); return; }
+      if (event.target.matches?.('[data-map-assign-provider]')) { partnerMapAssign.providerId = event.target.value; renderPartnerMapAssign(); if (event.target.value) focusPartnerOnMap(event.target.value); return; }
       const filter = event.target.dataset?.mapFilter;
       if (!filter) return;
       partnerMapFilter[filter] = event.target.checked;
