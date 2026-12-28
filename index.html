@@ -5513,6 +5513,136 @@ html.dark .house-tile-head { color: color-mix(in srgb, var(--tone) 72%, #f2f2f2)
     .rel-error { border-color: #d9a3a3; }
     html.dark .rel-block-card { background: #1c1c1c; color: #eee; }
     html.dark .rel-block-card img { filter: none; }
+
+    /* ===== HUSORA-BEDIENUNG-2026-12 =====
+       Weniger Knopf-Arten, fester Platz zum Anlegen (+), Aktionen über ⋯ im Blatt von unten,
+       höchstens zwei Bedienebenen, Hilfe als ? im Kopf. Regeln: DESIGN.md → Bedienung. */
+    .hide-compact { }
+    .tcard-menu, .task-quick, .section-tabs .section-more, .house-more-btn { display: none; }
+    /* Reiter: ruhige helle Leiste statt dunklem Band, aktive Fläche dunkelgrün */
+    .section-tabs, .work-areas, html.dark .work-areas { border-color: var(--line); background: var(--paper); }
+    .section-tabs button { color: var(--muted); }
+    .section-tabs button:hover { color: var(--ink); background: var(--green-soft); }
+    .section-tabs button.active, html.dark .section-tabs button.active { background: var(--green-dark); color: #fff; }
+    html.dark .section-tabs button.active { background: var(--green-solid); }
+    .work-areas .work-area { color: var(--ink); }
+    .work-areas .work-area-text small { color: var(--muted); }
+    .work-areas .work-area-status { color: var(--green); }
+    .work-areas .work-area-icon, html.dark .work-areas .work-area-icon { color: var(--green); background: var(--green-soft); }
+    .work-areas .work-area:hover, html.dark .work-areas .work-area:hover { background: var(--green-soft); }
+    .work-areas .work-area.active, html.dark .work-areas .work-area.active { border-color: var(--line); color: var(--ink); background: var(--canvas); box-shadow: inset 0 0 0 2px var(--green); }
+    .work-areas .work-area.active .work-area-icon { color: #fff; background: var(--green-dark); }
+    html.dark .work-areas .work-area.active .work-area-icon { background: var(--green-solid); }
+    .section-tabs.more-right, .work-areas.more-right, .section-tabs.more-left, .work-areas.more-left { -webkit-mask-image: none; mask-image: none; }
+    /* Hilfe als ? im Kopf */
+    .page-help { display: inline-grid; flex: 0 0 auto; place-items: center; width: 40px; min-height: 40px; height: 40px; margin: 0 0 0 auto; padding: 0; border: 1px solid rgba(255, 253, 248, .32); border-radius: 50%; color: #fffdf8; background: rgba(255, 253, 248, .08); }
+    .page-help svg { width: 19px; height: 19px; color: inherit; }
+    .page-help:hover, .page-help.on { color: var(--green-dark); background: #fffdf8; }
+    /* Ferienhaus: Zeilen statt bunter Kacheln */
+    .house-tiles.house-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; }
+    .house-tile.house-row { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 4px; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; text-align: left; }
+    .house-tile.house-row:hover { transform: none; box-shadow: none; background: var(--green-soft); }
+    .house-row-dot { flex: 0 0 auto; width: 10px; height: 10px; border-radius: 50%; background: var(--tone); }
+    .house-row-text { display: grid; flex: 1; gap: 1px; min-width: 0; }
+    .house-row .house-tile-head { color: var(--muted); font-size: var(--fs-2xs); }
+    .house-row strong { font-size: var(--fs-md); }
+    .house-row small { color: var(--muted); font-size: var(--fs-sm); }
+    .house-row > svg { flex: 0 0 auto; width: 18px; height: 18px; color: var(--muted); }
+    html.dark .house-tile.house-row { background: transparent; }
+    /* Desktop: „Neu“ im Kopf */
+    .top-tabs .tab-add { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px 0 10px; border: 1px solid rgba(255, 253, 248, .4); border-radius: 20px; color: #fffdf8; background: rgba(255, 253, 248, .1); font: inherit; font-size: var(--fs-sm); font-weight: 700; cursor: pointer; }
+    .top-tabs .tab-add svg { width: 18px; height: 18px; }
+    .top-tabs .tab-add:hover { color: var(--green-dark); background: #fffdf8; }
+    /* Blatt von unten */
+    .sheet-layer { position: fixed; inset: 0; z-index: 1200; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+    .sheet-layer[hidden] { display: none; }
+    .sheet-scrim { position: absolute; inset: 0; border: 0; background: rgba(17, 26, 21, .45); opacity: 0; transition: opacity .2s ease; cursor: default; }
+    .sheet { position: relative; display: flex; flex-direction: column; width: min(560px, 100%); max-height: min(86vh, 760px); padding: 8px 16px calc(18px + env(safe-area-inset-bottom)); border-radius: 20px 20px 0 0; background: var(--paper); color: var(--ink); box-shadow: 0 -10px 40px rgba(17, 26, 21, .28); transform: translateY(24px); opacity: .6; transition: transform .22s ease, opacity .22s ease; }
+    .sheet-layer.open .sheet-scrim { opacity: 1; }
+    .sheet-layer.open .sheet { transform: none; opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { .sheet, .sheet-scrim { transition: none; } }
+    @media (min-width: 761px) { .sheet-layer { justify-content: center; padding: 24px; } .sheet { border-radius: var(--r-lg); max-height: 80vh; } }
+    .sheet-grip { width: 40px; height: 5px; margin: 0 auto 10px; border-radius: 3px; background: var(--line); }
+    .sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+    .sheet-head h2 { margin: 8px 0 0; font-size: var(--fs-lg); line-height: 1.3; }
+    .sheet-x { flex: 0 0 auto; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--green-soft); color: var(--ink); cursor: pointer; }
+    .sheet-x::before { content: '✕'; font-size: 16px; font-weight: 700; }
+    .sheet-body { overflow-y: auto; overscroll-behavior: contain; }
+    .sheet-row { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px; padding: 8px 4px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+    .sheet-row:last-child { border-bottom: 0; }
+    .sheet-row:hover { background: var(--green-soft); }
+    .sheet-row-icon { display: grid; flex: 0 0 auto; place-items: center; width: 40px; height: 40px; border-radius: var(--r-md); color: var(--green); background: var(--green-soft); }
+    .sheet-row-icon svg { width: 20px; height: 20px; }
+    .sheet-row-text { display: grid; gap: 1px; }
+    .sheet-row-text strong { font-size: var(--fs-md); }
+    .sheet-row-text small { color: var(--muted); font-size: var(--fs-sm); }
+    .sheet-meta { margin: 0 0 12px; color: var(--muted); font-size: var(--fs-sm); }
+    .sheet-primary { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 52px; margin-bottom: 8px; font-size: var(--fs-md); }
+    .sheet-primary svg { width: 20px; height: 20px; }
+    .sheet-task .tcard-controls { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; gap: 12px; padding: 8px 0 0; border: 0; }
+    .sheet-task .tcard-controls > * { grid-column: 1 / -1 !important; }
+    .sheet-task .self-toggle { justify-self: start; }
+    .sheet-task .tcard-field { display: grid; gap: 4px; }
+    .sheet-task .tcard-field select { width: 100%; min-height: 48px; font-size: 16px; }
+    .sheet-task .tcard-actions { display: grid; gap: 0; margin: 4px 0 0; border-top: 1px solid var(--line); }
+    .sheet-task .tcard-action { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 0 4px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--ink); font-size: var(--fs-md); font-weight: 600; justify-content: flex-start; }
+    .sheet-task .tcard-action { height: auto; }
+    .sheet-task .tcard-action svg { width: 20px; height: 20px; }
+    .sheet-task .tcard-action span { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+    .sheet-task .tcard-action.warn.active { border-color: transparent; background: var(--amber-soft); }
+    .sheet-task .tcard-action.danger { color: var(--red, #a94e44); border-bottom: 0; }
+    .sheet-group { display: grid; gap: 8px; margin: 0 0 16px; }
+    .sheet-group h3 { margin: 0; color: var(--muted); font-size: var(--fs-2xs); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .sheet-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .sheet-chips .fchip { min-height: 44px; }
+    .sheet-chips .fchip.active { border-color: var(--green-dark); color: #fff; background: var(--green-dark); }
+    html.dark .sheet-chips .fchip.active { border-color: var(--green-solid); background: var(--green-solid); }
+    .sheet-foot { display: flex; gap: 10px; padding-top: 6px; }
+    .sheet-foot > * { flex: 1; min-height: 52px; }
+    .sheet-foot .primary-btn { flex: 2; }
+    body.sheet-open { overflow: hidden; }
+    @media (max-width: 760px) {
+      .hide-compact { display: none !important; }
+      /* Untere Leiste: grünes + in der Mitte */
+      .tabbar .tab-add { position: relative; display: grid; place-items: center; align-self: start; justify-self: center; width: 58px; height: 58px; margin-top: -22px; padding: 0; border: 4px solid var(--canvas); border-radius: 50%; color: #fff; background: var(--green-dark); box-shadow: 0 6px 16px rgba(23, 55, 47, .35); cursor: pointer; }
+      html.dark .tabbar .tab-add { background: var(--green-solid); border-color: var(--canvas); }
+      .tabbar .tab-add svg { width: 28px; height: 28px; stroke-width: 2.4; }
+      .tabbar .tab-add span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      /* Aufgaben: drei Schnellfilter + Filter, Aktionen über ⋯ */
+      .task-toolbar-full { display: none; }
+      .task-quick { display: flex; flex-wrap: nowrap; gap: 6px; align-items: center; width: 100%; }
+      .task-quick .fchip { flex: 0 0 auto; min-height: 44px; padding: 0 11px; white-space: nowrap; }
+      .task-quick .fchip b { font-weight: 800; }
+      .task-quick .fchip.active { border-color: var(--green-dark); color: #fff; background: var(--green-dark); }
+      html.dark .task-quick .fchip.active { border-color: var(--green-solid); background: var(--green-solid); }
+      .task-quick .task-filter-btn { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; }
+      .task-quick .task-filter-btn svg { width: 16px; height: 16px; }
+      .tcard { position: relative; }
+      .tcard .tcard-more { display: none; }
+      .tcard-menu { display: grid; place-items: center; position: absolute; top: 6px; right: 4px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; }
+      .tcard-menu:hover { background: var(--green-soft); color: var(--ink); }
+      .tcard-menu svg { width: 22px; height: 22px; fill: currentColor; }
+      .tcard .tcard-body { padding-right: 36px; }
+      /* Reiter: höchstens vier Plätze, nichts scrollt seitwärts */
+      .section-tabs { overflow: visible; }
+      .section-tabs button { flex: 1 1 0; justify-content: center; min-width: 0; min-height: 44px; padding: 6px 8px; overflow: hidden; text-overflow: ellipsis; }
+      .section-tabs button.tab-overflow { display: none; }
+      .section-tabs .section-more { display: inline-flex; flex: 0 0 auto; gap: 2px; }
+      .section-more svg { width: 16px; height: 16px; }
+      .work-areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; }
+      .work-area { min-height: 52px; padding: 8px 10px; white-space: normal; }
+      .work-area-status { display: none; }
+      .work-area { grid-template-columns: auto minmax(0, 1fr); gap: 2px 8px; }
+      .work-area-icon { width: 30px; height: 30px; grid-row: auto; }
+      .work-area-text strong { font-size: var(--fs-sm); line-height: 1.25; white-space: normal; overflow-wrap: anywhere; }
+      /* Ferienhaus: ein Hauptknopf + Mehr */
+      .house-tiles.house-rows { grid-template-columns: 1fr; }
+      .house-card-actions { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+      .house-more-btn { display: inline-flex; align-items: center; gap: 6px; }
+      .house-more-btn svg { width: 20px; height: 20px; fill: currentColor; }
+      .page-help { width: 40px; height: 40px; }
+    }
+    /* ===== HUSORA-BEDIENUNG-2026-12-END ===== */
   </style>
 </head>
 <body>
@@ -5851,6 +5981,14 @@ html.dark .house-tile-head { color: color-mix(in srgb, var(--tone) 72%, #f2f2f2)
     </section>
   </div>
   <nav class="tabbar" id="tabbar" aria-label="Schnellnavigation"></nav>
+  <div class="sheet-layer" id="sheet-layer" hidden>
+    <button type="button" class="sheet-scrim" data-sheet-close tabindex="-1" aria-label="Schließen"></button>
+    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div class="sheet-grip" aria-hidden="true"></div>
+      <div class="sheet-head"><h2 id="sheet-title"></h2><button type="button" class="sheet-x" data-sheet-close aria-label="Schließen"></button></div>
+      <div class="sheet-body" id="sheet-body"></div>
+    </section>
+  </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
     // Laufende Auftragsstatus inkl. Wartezuständen – eine Quelle für alle Listen und Filter
@@ -6118,6 +6256,28 @@ Weiter mit der Einrichtung|Continue with setup|Fortsätt med konfigurationen
 ✓ Bereits erledigt – du kannst dir den Schritt erneut ansehen.|✓ Already done – you can review this step again.|✓ Redan klart – du kan titta på steget igen.
 ✓ Bereits erledigt|✓ Already done|✓ Redan klart
 Was kann ich hier tun?|What can I do here?|Vad kan jag göra här?
+Was möchtest du anlegen?|What would you like to add?|Vad vill du lägga till?
+Neu anlegen|Add new|Lägg till
+Für dich oder einen Servicepartner|For you or a service partner|För dig eller en servicepartner
+Etwas ist kaputt oder auffällig|Something is broken or looks wrong|Något är trasigt eller avvikande
+Buchung|Booking|Bokning
+Gäste oder Eigennutzung eintragen|Add guests or own use|Lägg in gäster eller egen användning
+Rechnung oder Zahlung erfassen|Record an invoice or payment|Registrera faktura eller betalning
+Foto oder PDF ablegen|Store a photo or PDF|Spara foto eller PDF
+Aufgaben filtern|Filter tasks|Filtrera uppgifter
+Schnellfilter|Quick filters|Snabbfilter
+Wichtigkeit|Priority|Prioritet
+Ansicht|View|Vy
+Alle Ferienhäuser|All holiday homes|Alla fritidshus
+Nach Ferienhaus filtern|Filter by holiday home|Filtrera efter fritidshus
+Ferienhaus bearbeiten|Edit holiday home|Redigera fritidshus
+Name, Adresse, Gebäudedaten|Name, address, building data|Namn, adress, byggnadsdata
+3D-Hausmodell|3D house model|3D-husmodell
+Bauteile und Kontrollen am Modell|Components and checks on the model|Byggdelar och kontroller på modellen
+Verträge, Pläne, Rechnungen, Fotos|Contracts, plans, invoices, photos|Avtal, ritningar, fakturor, foton
+Servicepartner zuordnen|Assign service partner|Tilldela servicepartner
+Projekte und Verlauf|Projects and history|Projekt och historik
+Partner zuordnen|Assign partner|Tilldela partner
 Nicht mehr anzeigen|Don't show again|Visa inte igen
 Ersteinrichtung starten|Start initial setup|Starta första konfigurationen
 Haus mit Adresse und Pflegepaket – in drei kurzen Schritten|House with address and care package – in three short steps|Hus med adress och skötselpaket – i tre korta steg
@@ -7716,6 +7876,8 @@ ab PRO|from PRO|från PRO
       [/^(\d+) (?:Punkte sind|Punkt ist) dringend$/, { en: '$1 urgent item(s)', sv: '$1 brådskande punkt(er)' }],
       [/^(\d+) (?:Dinge brauchen|Sache braucht) dich bald$/, { en: '$1 thing(s) need you soon', sv: '$1 sak(er) behöver dig snart' }],
       [/^Nächste Anreise (.+)$/, { en: 'Next arrival $1', sv: 'Nästa ankomst $1' }],
+      [/^Aktionen für (.+)$/, { en: 'Actions for $1', sv: 'Åtgärder för $1' }],
+      [/^Mehr zu (.+)$/, { en: 'More about $1', sv: 'Mer om $1' }],
       [/^Letzte Kontrolle (.+)$/, { en: 'Last inspection $1', sv: 'Senaste tillsyn $1' }],
       [/^(\d+) Aufgaben? automatisch geplant$/, { en: '$1 task(s) planned automatically', sv: '$1 uppgift(er) planerade automatiskt' }],
       [/^Schritt (\d+) von (\d+)$/, { en: 'Step $1 of $2', sv: 'Steg $1 av $2' }],
@@ -7937,6 +8099,9 @@ ab PRO|from PRO|från PRO
     const icon = (name) => {
       const paths = {
         check: '<path d="m5 12 4 4L19 6"/>',
+        more: '<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>',
+        filter: '<path d="M4 6h16M7 12h10M10 18h4"/>',
+        close: '<path d="M6 6l12 12M18 6 6 18"/>',
         arrow: '<path d="m9 6 6 6-6 6"/>',
         send: '<path d="m21 3-11 11"/><path d="M21 3 14 21l-4-7-7-4z"/>',
         lock: '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2.5"/>',
@@ -11015,6 +11180,36 @@ ab PRO|from PRO|från PRO
       const bar = `<div class="bulk-bar ${bulkTasks.size ? 'on' : ''}"><span class="bulk-count">${bulkTasks.size ? `<b>${bulkTasks.size}</b> Aufgabe${bulkTasks.size === 1 ? '' : 'n'} ausgewählt` : 'Aufgaben ankreuzen, um sie einem Servicepartner zuzuordnen'}</span>${bulkTasks.size ? `<select class="filter-select" data-bulk-target aria-label="Servicepartner für die ausgewählten Aufgaben">${bulkPartnerOptions()}</select><button type="button" class="primary-btn" data-bulk-assign ${bulkTarget ? '' : 'disabled'}>${icon('check')} Zuordnen</button><button type="button" class="text-btn" data-bulk-clear>Auswahl aufheben</button>` : `<button type="button" class="text-btn" data-bulk-all>Alle auswählen</button>`}</div>`;
       return cards ? `${bar}<div class="partner-task-grid">${cards}</div>` : '<div class="empty">Keine offenen Aufgaben für diese Auswahl.</div>';
     }
+    // Partner, Status und Aktionen einer Aufgabe: am Computer in der Karte, am Handy im Blatt über „⋯“
+    function taskControlsHtml(task) {
+      const status = taskStatus(task);
+      const taskIssues = issues.filter((issue) => issue.taskId === task.id);
+      return `<div class="tcard-controls">
+            <label class="switch self-toggle" title="Aufgabe selbst erledigen statt Servicepartner"><input type="checkbox" data-self-task="${task.id}" ${task.selfService ? 'checked' : ''}><span class="switch-track"></span><span>Selbst</span></label>
+            ${task.selfService ? `<div class="tcard-field"><span>Umsetzung</span><span class="self-badge">${icon('users')} Eigenleistung</span></div>` : !task.partnerId && !assignedPartnerCount(propertyIdByName(task.property)) ? `<div class="tcard-field"><span>Servicepartner</span>${noPartnerLinkHtml(propertyIdByName(task.property))}</div>` : `<label class="tcard-field"><span>Servicepartner${providerById(task.partnerId) ? ` <i class="tcard-ptype cat-${escapeHtml(providerById(task.partnerId).category)}">${partnerCategoryLabel(providerById(task.partnerId))}</i>` : ''}</span><select class="filter-select partner-select ${task.partnerId ? 'has-partner' : ''}" data-partner-task="${task.id}" aria-label="Servicepartner für ${escapeHtml(task.title)}">${partnerOptionsHtml(task.property, task.partnerId || '')}</select></label>`}
+            <label class="tcard-field"><span>Status</span><select class="filter-select status-select st-${status === 'Erledigt' ? 'done' : status === 'In Bearbeitung' ? 'progress' : 'open'}" data-status-task="${task.id}" aria-label="Status für ${escapeHtml(task.title)} ändern">${taskStatuses.map((value) => `<option ${status === value ? 'selected' : ''}>${value}</option>`).join('')}</select></label>
+            <div class="tcard-actions"><button type="button" class="tcard-action" data-edit-task="${task.id}" aria-label="Aufgabe bearbeiten">${icon('note')}<span>Bearbeiten</span></button><button type="button" class="tcard-action warn ${taskIssues.some((issue) => issueActive(issue)) ? 'active' : ''}" data-report-issue="${task.id}" aria-label="Auffälligkeit zu ${escapeHtml(task.title)} melden${taskIssues.length ? ` (${taskIssues.length} gemeldet)` : ''}" title="${taskIssues.length ? `${taskIssues.length} ${taskIssues.length === 1 ? 'Auffälligkeit' : 'Auffälligkeiten'} gemeldet` : 'Auffälligkeit melden'}">${icon('alert')}<span>Auffälligkeit</span></button><button type="button" class="tcard-action danger" data-delete-task="${task.id}" aria-label="Aufgabe löschen">✕<span>Löschen</span></button></div>
+          </div>`;
+    }
+    // Handy: drei Schnellfilter und „Filter“ statt sieben Chips in drei Zeilen
+    function taskFilterExtraCount() {
+      return Number(taskFilter === 'In Bearbeitung') + Number(taskPriorityFilter !== 'all') + Number(taskPropertyFilter !== 'all' && !singleHouse()) + Number(taskView === 'partners');
+    }
+    function taskQuickFiltersHtml() {
+      const today = localDateKey(new Date());
+      const live = tasks.filter((task) => !isArchivedTask(task));
+      const count = { Offen: live.filter((task) => taskStatus(task) === 'Offen').length, overdue: live.filter((task) => taskStatus(task) !== 'Erledigt' && task.date && task.date < today).length, Erledigt: live.filter((task) => taskStatus(task) === 'Erledigt').length };
+      const extra = taskFilterExtraCount();
+      return `<div class="task-quick" role="group" aria-label="Schnellfilter">${[['Offen', 'Offen'], ['overdue', 'Überfällig'], ['Erledigt', 'Erledigt']].map(([value, label]) => `<button type="button" class="fchip ${taskFilter === value ? 'active' : ''}" data-task-chip="status:${value}" data-toggle="1" aria-pressed="${taskFilter === value}"><span>${label}</span> <b>${count[value]}</b></button>`).join('')}<button type="button" class="fchip task-filter-btn ${extra ? 'active' : ''}" data-sheet-open="task-filter" aria-haspopup="dialog">${icon('filter')}<span>Filter</span>${extra ? ` <b>${extra}</b>` : ''}</button></div>`;
+    }
+    function taskFilterSheetHtml() {
+      const chip = (attr, value, label, on) => `<button type="button" class="fchip ${on ? 'active' : ''}" ${attr}="${value}" aria-pressed="${on}">${label}</button>`;
+      return `<div class="sheet-group"><h3>Status</h3><div class="sheet-chips">${[['all', 'Alle'], ['Offen', 'Offen'], ['overdue', 'Überfällig'], ['In Bearbeitung', 'In Bearbeitung'], ['Erledigt', 'Erledigt']].map(([value, label]) => chip('data-task-chip', `status:${value}`, label, taskFilter === value)).join('')}</div></div>
+        <div class="sheet-group"><h3>Wichtigkeit</h3><div class="sheet-chips">${chip('data-task-chip', 'prio:all', 'Alle', taskPriorityFilter === 'all')}${[['urgent', 'Dringend'], ['soon', 'Wichtig']].map(([value, label]) => chip('data-task-chip', `prio:${value}`, label, taskPriorityFilter === value)).join('')}</div></div>
+        ${singleHouse() ? '' : `<div class="sheet-group"><h3>Ferienhaus</h3><select id="task-property-filter-sheet" class="form-control" aria-label="Nach Ferienhaus filtern"><option value="all">Alle Ferienhäuser</option>${properties.map((property) => `<option value="${escapeHtml(property.name)}" ${taskPropertyFilter === property.name ? 'selected' : ''}>${escapeHtml(property.name)}</option>`).join('')}</select></div>`}
+        <div class="sheet-group"><h3>Ansicht</h3><div class="sheet-chips">${chip('data-task-view', 'list', 'Liste', taskView === 'list')}${chip('data-task-view', 'partners', 'Nach Servicepartner', taskView === 'partners')}</div></div>
+        <div class="sheet-foot"><button type="button" class="secondary-btn" data-task-filter-reset>Zurücksetzen</button><button type="button" class="primary-btn" data-sheet-close>Fertig</button></div>`;
+    }
     function tasksPage() {
       const rank = { urgent: 0, soon: 1, normal: 2 };
       const priorityText = { urgent: 'Dringend', soon: 'Wichtig', normal: 'Normal' };
@@ -11054,13 +11249,10 @@ ab PRO|from PRO|från PRO
             ${task.description ? `<p class="tcard-desc">${escapeHtml(task.description)}</p>` : ''}
             ${issueNote}
           </div>
+          <button type="button" class="tcard-menu" data-sheet-open="task" data-id="${task.id}" aria-haspopup="dialog" aria-label="Aktionen für ${escapeHtml(task.title)}">${icon('more')}</button>
           <details class="tcard-more" data-task-more="${task.id}" ${taskMoreOpen.has(String(task.id)) || window.innerWidth > 1050 ? 'open' : ''}><summary><span>${task.selfService ? 'Eigenleistung' : task.partnerId && providerById(task.partnerId) ? escapeHtml(providerById(task.partnerId).name) : 'Partner, Status & Aktionen'}</span>${icon('chevron')}</summary>
-          <div class="tcard-controls">
-            <label class="switch self-toggle" title="Aufgabe selbst erledigen statt Servicepartner"><input type="checkbox" data-self-task="${task.id}" ${task.selfService ? 'checked' : ''}><span class="switch-track"></span><span>Selbst</span></label>
-            ${task.selfService ? `<div class="tcard-field"><span>Umsetzung</span><span class="self-badge">${icon('users')} Eigenleistung</span></div>` : !task.partnerId && !assignedPartnerCount(propertyIdByName(task.property)) ? `<div class="tcard-field"><span>Servicepartner</span>${noPartnerLinkHtml(propertyIdByName(task.property))}</div>` : `<label class="tcard-field"><span>Servicepartner${providerById(task.partnerId) ? ` <i class="tcard-ptype cat-${escapeHtml(providerById(task.partnerId).category)}">${partnerCategoryLabel(providerById(task.partnerId))}</i>` : ''}</span><select class="filter-select partner-select ${task.partnerId ? 'has-partner' : ''}" data-partner-task="${task.id}" aria-label="Servicepartner für ${escapeHtml(task.title)}">${partnerOptionsHtml(task.property, task.partnerId || '')}</select></label>`}
-            <label class="tcard-field"><span>Status</span><select class="filter-select status-select st-${status === 'Erledigt' ? 'done' : status === 'In Bearbeitung' ? 'progress' : 'open'}" data-status-task="${task.id}" aria-label="Status für ${escapeHtml(task.title)} ändern">${taskStatuses.map((value) => `<option ${status === value ? 'selected' : ''}>${value}</option>`).join('')}</select></label>
-            <div class="tcard-actions"><button type="button" class="tcard-action" data-edit-task="${task.id}" aria-label="Aufgabe bearbeiten">${icon('note')}<span>Bearbeiten</span></button><button type="button" class="tcard-action warn ${taskIssues.some((issue) => issueActive(issue)) ? 'active' : ''}" data-report-issue="${task.id}" aria-label="Auffälligkeit zu ${escapeHtml(task.title)} melden${taskIssues.length ? ` (${taskIssues.length} gemeldet)` : ''}" title="${taskIssues.length ? `${taskIssues.length} ${taskIssues.length === 1 ? 'Auffälligkeit' : 'Auffälligkeiten'} gemeldet` : 'Auffälligkeit melden'}">${icon('alert')}<span>Auffälligkeit</span></button><button type="button" class="tcard-action danger" data-delete-task="${task.id}" aria-label="Aufgabe löschen">✕<span>Löschen</span></button></div>
-          </div></details>
+          ${taskControlsHtml(task)}
+          </details>
         </article>`;
       }).join('');
       const openCount = tasks.filter((task) => taskStatus(task) !== 'Erledigt').length;
@@ -11068,8 +11260,8 @@ ab PRO|from PRO|från PRO
       const archivedCount = tasks.filter(isArchivedTask).length;
       return `<div class="welcome"><div><p class="eyebrow">Pflege & Service</p><h1>Serviceaufgaben</h1><p class="subtitle">Koordiniere Reinigung, Schlüsselübergaben und saisonale Stugapflege.</p></div><button class="secondary-btn back-btn" data-action="go-back">← Zurück</button></div>
         ${typeof mtTasksHintHtml === 'function' ? mtTasksHintHtml() : ''}
-        <section class="card"><div class="card-head"><div><h2 class="card-title">Alle Serviceaufgaben</h2><p class="card-caption">${openCount - workCount} offen${workCount ? ` · <span class="ptask-work-count">${workCount} in Bearbeitung</span>` : ''} · ${tasks.length - openCount - archivedCount} erledigt${archivedCount ? ` · ${archivedCount} im Archiv` : ''}</p></div><button class="primary-btn" data-action="new-task">${icon('plus')} Aufgabe anlegen</button></div>
-        <div class="task-toolbar"><div class="task-chips" role="group" aria-label="Aufgaben filtern">${[['all', 'Alle'], ['Offen', 'Offen'], ['overdue', 'Überfällig'], ['In Bearbeitung', 'In Bearbeitung'], ['Erledigt', 'Erledigt']].map(([value, label]) => `<button type="button" class="fchip ${taskFilter === value ? 'active' : ''}" data-task-chip="status:${value}" aria-pressed="${taskFilter === value}">${label}</button>`).join('')}<span class="fchip-sep" aria-hidden="true"></span>${[['urgent', 'Dringend'], ['soon', 'Wichtig']].map(([value, label]) => `<button type="button" class="fchip prio-${value} ${taskPriorityFilter === value ? 'active' : ''}" data-task-chip="prio:${value}" aria-pressed="${taskPriorityFilter === value}">${label}</button>`).join('')}</div>${singleHouse() ? '' : `<select id="task-property-filter" class="filter-select" aria-label="Nach Gebäude filtern"><option value="all">Alle Gebäude</option>${properties.map((property) => `<option value="${escapeHtml(property.name)}" ${taskPropertyFilter === property.name ? 'selected' : ''}>${escapeHtml(property.name)}</option>`).join('')}</select>`}<div class="view-toggle" role="tablist" aria-label="Ansicht"><button type="button" class="${taskView === 'list' ? 'active' : ''}" data-task-view="list">Liste</button><button type="button" class="${taskView === 'partners' ? 'active' : ''}" data-task-view="partners">Nach Servicepartner</button></div></div>
+        <section class="card"><div class="card-head"><div><h2 class="card-title">Alle Serviceaufgaben</h2><p class="card-caption">${openCount - workCount} offen${workCount ? ` · <span class="ptask-work-count">${workCount} in Bearbeitung</span>` : ''} · ${tasks.length - openCount - archivedCount} erledigt${archivedCount ? ` · ${archivedCount} im Archiv` : ''}</p></div><button class="primary-btn hide-compact" data-action="new-task">${icon('plus')} Aufgabe anlegen</button></div>
+        <div class="task-toolbar">${taskQuickFiltersHtml()}<div class="task-toolbar-full"><div class="task-chips" role="group" aria-label="Aufgaben filtern">${[['all', 'Alle'], ['Offen', 'Offen'], ['overdue', 'Überfällig'], ['In Bearbeitung', 'In Bearbeitung'], ['Erledigt', 'Erledigt']].map(([value, label]) => `<button type="button" class="fchip ${taskFilter === value ? 'active' : ''}" data-task-chip="status:${value}" aria-pressed="${taskFilter === value}">${label}</button>`).join('')}<span class="fchip-sep" aria-hidden="true"></span>${[['urgent', 'Dringend'], ['soon', 'Wichtig']].map(([value, label]) => `<button type="button" class="fchip prio-${value} ${taskPriorityFilter === value ? 'active' : ''}" data-task-chip="prio:${value}" aria-pressed="${taskPriorityFilter === value}">${label}</button>`).join('')}</div>${singleHouse() ? '' : `<select id="task-property-filter" class="filter-select" aria-label="Nach Gebäude filtern"><option value="all">Alle Gebäude</option>${properties.map((property) => `<option value="${escapeHtml(property.name)}" ${taskPropertyFilter === property.name ? 'selected' : ''}>${escapeHtml(property.name)}</option>`).join('')}</select>`}<div class="view-toggle" role="tablist" aria-label="Ansicht"><button type="button" class="${taskView === 'list' ? 'active' : ''}" data-task-view="list">Liste</button><button type="button" class="${taskView === 'partners' ? 'active' : ''}" data-task-view="partners">Nach Servicepartner</button></div></div></div>
         ${taskView === 'partners' ? partnerTasksView(visible) : `<div class="tcard-list">${rows || '<div class="empty">Keine Aufgaben gefunden. Erstelle eine Aufgabe oder ändere die Filter.</div>'}</div>`}</section>
         <section class="card auto-task-bar"><div><label class="switch"><input type="checkbox" id="auto-task-toggle" ${autoTasks.enabled ? 'checked' : ''}><span class="switch-track"></span><span>Aufgaben automatisch erstellen</span></label><p>${packageExtras().servicePackage ? `Servicepaket ${escapeHtml(packageExtras().servicePackage.name)} · ` : ''}${autoTasks.enabled ? `Husora legt ${autoTasks.templates.filter((template) => template.selected).length} wiederkehrende Aufgaben aus Vorlagen ${singleHouse() ? 'für dein Ferienhaus' : 'je Ferienhaus'} selbst an.${(() => { const next = tasks.filter((task) => task.auto && !task.done && task.date && task.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0]; return next ? ` Nächste: ${escapeHtml(next.title)} am ${fmtDate(next.date)}.` : ''; })()}` : 'Ausgeschaltet – du legst Aufgaben selbst an.'}</p></div><div class="auto-task-actions"><button class="secondary-btn" data-template-picker>${icon('task')} Paket aus Vorlage wählen</button></div></section>
         ${taskArchiveHtml()}`;
@@ -11284,7 +11476,7 @@ ab PRO|from PRO|från PRO
       const servicePackage = packageExtras().servicePackage;
       const finishedProjects = renovationProjects.filter((project) => project.status === 'done').length;
       if (mode === 'repairs') {
-        return `<div class="welcome"><div><p class="eyebrow">Instandhaltung · Mängel beheben</p><h1>Reparatur & Instandhaltung</h1><p class="subtitle">Auffälligkeiten aus Kontrollen, Checklisten und Serviceeinsätzen werden automatisch zu Reparaturaufträgen. Dazu die wiederkehrende Wartung des Hauses.</p></div><div class="welcome-actions"><button class="primary-btn" data-action="report-issue">${icon('alert')} Auffälligkeit melden</button></div></div>
+        return `<div class="welcome"><div><p class="eyebrow">Instandhaltung · Mängel beheben</p><h1>Reparatur & Instandhaltung</h1><p class="subtitle">Auffälligkeiten aus Kontrollen, Checklisten und Serviceeinsätzen werden automatisch zu Reparaturaufträgen. Dazu die wiederkehrende Wartung des Hauses.</p></div><div class="welcome-actions"><button class="primary-btn hide-compact" data-action="report-issue">${icon('alert')} Auffälligkeit melden</button></div></div>
         <section class="automation-summary"><div><strong>${activeIssues.length}</strong><span>offene ${activeIssues.length === 1 ? 'Auffälligkeit' : 'Auffälligkeiten'}</span></div><div><strong>${tasks.filter((task) => task.auto === 'repair' && !task.done).length}</strong><span>geplante Reparaturen</span></div><div><strong>${maintenance.length}</strong><span>offene Wartungsaufgaben</span></div></section>
         <section class="card"><div class="card-head"><div><h2 class="card-title">Mängel & Reparaturen</h2><p class="card-caption">${automation.repairs ? 'Aktiv – jede Auffälligkeit wird automatisch als Reparaturauftrag eingeplant.' : 'Ausgeschaltet – Auffälligkeiten werden nur gesammelt.'}</p></div><button class="text-btn" data-page="automation">Automatik →</button></div>
           <div class="issue-list">${activeIssues.length ? activeIssues.map(issueRow).join('') : '<div class="empty">Keine offenen Auffälligkeiten. Melde Schäden direkt bei einer Serviceaufgabe, in den Checklisten oder im 3D-Hausmodell.</div>'}</div>
@@ -11355,7 +11547,8 @@ ab PRO|from PRO|från PRO
       return { tiles, overdue, issues: issuesOpen.length, busy: Boolean(guestInHouse(property.id, today)) };
     }
     function houseTilesHtml(property, status = houseStatus(property)) {
-      return `<div class="house-tiles">${status.tiles.map((tile) => `<button type="button" class="house-tile st-${tile.state}" data-house-goto="${tile.id}" data-property="${escapeHtml(property.id)}"${tile.season ? ` data-season="${tile.season}"` : ''}><span class="house-tile-head">${icon(tile.icon)}${escapeHtml(tile.label)}</span><strong>${escapeHtml(tile.value)}</strong><small>${escapeHtml(tile.note)}</small>${tile.progress !== undefined ? `<span class="house-tile-bar"><span style="width:${tile.progress}%"></span></span>` : ''}</button>`).join('')}</div>`;
+      // Ruhige Liste: Farbe nur als Punkt, der Text sagt den Zustand; jede Zeile mit › ist antippbar
+      return `<div class="house-tiles house-rows">${status.tiles.map((tile) => `<button type="button" class="house-tile house-row st-${tile.state}" data-house-goto="${tile.id}" data-property="${escapeHtml(property.id)}"${tile.season ? ` data-season="${tile.season}"` : ''}><i class="house-row-dot" aria-hidden="true"></i><span class="house-row-text"><span class="house-tile-head">${escapeHtml(tile.label)}</span><strong>${escapeHtml(tile.value)}</strong><small>${escapeHtml(tile.note)}</small></span>${icon('arrow')}</button>`).join('')}</div>`;
     }
     function houseFactsHtml(property) {
       const beds = Number.parseInt(property.beds, 10);
@@ -11394,9 +11587,9 @@ ab PRO|from PRO|från PRO
               <div class="house-card-meta">
                 <div><span>Zustand</span><strong class="cond-${conditionClass(property.condition)}">${escapeHtml(property.condition || 'Noch nicht bewertet')}</strong></div>
                 <div><span>Sanierung</span><strong title="${escapeHtml(renoText)}"><button type="button" class="text-btn inline meta-link" data-house-goto="renovations" data-property="${escapeHtml(property.id)}">${escapeHtml(renoText.length > 52 ? `${renoText.slice(0, 50).trim()}…` : renoText)}</button></strong></div>
-                <div><span>Servicepartner</span><strong>${assignedProviders.length ? escapeHtml(assignedProviders.map((provider) => provider.name).join(', ')) : `<button type="button" class="text-btn inline" data-action="manage-assigned-providers" data-property="${escapeHtml(property.id)}">Partner zuordnen →</button>`}</strong></div>
+                <div><span>Servicepartner</span><strong>${assignedProviders.length ? escapeHtml(assignedProviders.map((provider) => provider.name).join(', ')) : `<button type="button" class="text-btn inline" data-action="manage-assigned-providers" data-property="${escapeHtml(property.id)}">Partner zuordnen</button>`}</strong></div>
               </div>
-              <div class="house-card-actions"><button type="button" class="primary-btn" data-action="view-property" data-property="${escapeHtml(property.id)}">Objektübersicht</button>${entitlements.can('house_model') ? `<button type="button" class="secondary-btn" data-house-goto="house3d" data-property="${escapeHtml(property.id)}">${icon('cube')} 3D</button>` : ''}<button type="button" class="secondary-btn" data-house-goto="documents" data-property="${escapeHtml(property.id)}">${icon('document')} Dokumente</button><button type="button" class="secondary-btn" data-action="edit-property" data-property="${escapeHtml(property.id)}">${icon('edit')} Bearbeiten</button></div>
+              <div class="house-card-actions"><button type="button" class="primary-btn" data-action="view-property" data-property="${escapeHtml(property.id)}">Objektübersicht</button><button type="button" class="secondary-btn house-more-btn" data-sheet-open="house" data-id="${escapeHtml(property.id)}" aria-haspopup="dialog" aria-label="Mehr zu ${escapeHtml(property.name)}">${icon('more')}<span>Mehr</span></button>${entitlements.can('house_model') ? `<button type="button" class="secondary-btn hide-compact" data-house-goto="house3d" data-property="${escapeHtml(property.id)}">${icon('cube')} 3D</button>` : ''}<button type="button" class="secondary-btn hide-compact" data-house-goto="documents" data-property="${escapeHtml(property.id)}">${icon('document')} Dokumente</button><button type="button" class="secondary-btn hide-compact" data-action="edit-property" data-property="${escapeHtml(property.id)}">${icon('edit')} Bearbeiten</button></div>
             </div>
           </article>`;
         }).join('')}</div>
@@ -14558,6 +14751,7 @@ ab PRO|from PRO|från PRO
       if (currentPage === 'propertyDetail') initPropertyMap();
       try { roleSwitchRefresh(); } catch (error) { /* noch nicht bereit */ }
       try { obAfterRender(); } catch (error) { /* Einrichtung noch nicht bereit */ }
+      try { sheetRefresh(); } catch (error) { /* Blatt noch nicht bereit */ }
       try { updateTabFades(); } catch (error) { /* keine Reiter */ }
     }
     // Reiterleisten, die nicht ganz auf den Bildschirm passen: aktiven Reiter zeigen, rechts ausblenden und „›“ andeuten
@@ -14962,7 +15156,8 @@ ab PRO|from PRO|från PRO
       const taskChip = event.target.closest('[data-task-chip]');
       if (taskChip) {
         const [kind, value] = taskChip.dataset.taskChip.split(':');
-        if (kind === 'status') taskFilter = value;
+        if (kind === 'status') taskFilter = taskChip.dataset.toggle && taskFilter === value ? 'all' : value;
+        else if (value === 'all') taskPriorityFilter = 'all';
         else taskPriorityFilter = taskPriorityFilter === value ? 'all' : value;
         render();
         return;
@@ -20588,9 +20783,13 @@ ab PRO|from PRO|från PRO
       if (!OB_GUIDES[currentPage] || obPrefs().help_tips_enabled === false || (obPrefs().dismissed_guides || []).includes(currentPage)) return;
       const host = document.getElementById('page-content'); if (!host || host.querySelector('.ob-guide-host')) return;
       const [title, rows] = OB_GUIDES[currentPage]; const open = obGuideOpen === currentPage;
-      const html = `<div class="ob-guide-host">${open ? `<section class="ob-guide" aria-label="${escapeHtml(title)}: Was kann ich hier tun?"><h3>Was kann ich hier tun?</h3><ul>${rows.map((r) => `<li>${escapeHtml(r)}</li>`).join('')}</ul><div class="ob-guide-actions"><button type="button" class="text-btn" data-page="help">Zur Hilfe</button><button type="button" class="text-btn" data-ob-guide="close">Schließen</button><button type="button" class="text-btn" data-ob-guide="hide">Nicht mehr anzeigen</button></div></section>` : `<button type="button" class="ob-guide-pill" data-ob-guide="open" aria-expanded="false">${icon('help')}<span>Was kann ich hier tun?</span></button>`}</div>`;
+      const html = `<div class="ob-guide-host">${open ? `<section class="ob-guide" aria-label="${escapeHtml(title)}: Was kann ich hier tun?"><h3>Was kann ich hier tun?</h3><ul>${rows.map((r) => `<li>${escapeHtml(r)}</li>`).join('')}</ul><div class="ob-guide-actions"><button type="button" class="text-btn" data-page="help">Zur Hilfe</button><button type="button" class="text-btn" data-ob-guide="close">Schließen</button><button type="button" class="text-btn" data-ob-guide="hide">Nicht mehr anzeigen</button></div></section>` : ''}</div>`;
       const anchor = host.querySelector('.welcome');
       if (anchor) anchor.insertAdjacentHTML('afterend', html); else host.insertAdjacentHTML('afterbegin', html);
+      // „?“ im Kopf neben der Glocke statt einer eigenen Zeile auf jeder Seite
+      const bar = document.getElementById('page-bar');
+      bar?.querySelector('.page-help')?.remove();
+      bar?.insertAdjacentHTML('beforeend', `<button type="button" class="ob-guide-pill page-help ${open ? 'on' : ''}" data-ob-guide="${open ? 'close' : 'open'}" aria-expanded="${open}" aria-label="Was kann ich hier tun?" title="Was kann ich hier tun?">${icon('help')}</button>`);
     }
     let obGuideOpen = '';
     document.addEventListener('click', (event) => {
@@ -20602,7 +20801,8 @@ ab PRO|from PRO|från PRO
       if (a === 'open') { obGuideOpen = currentPage; try { trackEvent('feature_guide_opened', { entity_type: 'guide', entity_ref: `guide:${currentPage}`, metadata: { page: currentPage } }); } catch (error) { /* optional */ } }
       if (a === 'close') obGuideOpen = '';
       if (a === 'hide') { obGuideOpen = ''; obSetPrefs({ dismissed_guides: [...new Set([...(obPrefs().dismissed_guides || []), currentPage])] }, { p_guide: currentPage, p_guide_dismissed: true }); try { trackEvent('feature_guide_dismissed', { entity_type: 'guide', entity_ref: `guide:${currentPage}`, metadata: { page: currentPage } }); } catch (error) { /* optional */ } }
-      document.querySelector('#page-content .ob-guide-host')?.remove(); obGuidePaint();
+      document.querySelector('#page-content .ob-guide-host')?.remove(); document.querySelector('#page-bar .page-help')?.remove(); obGuidePaint();
+      if (a === 'open') document.querySelector('#page-content .ob-guide')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     });
     // Einstellungen → Daten & App: Einrichtung erneut starten/fortsetzen, Hilfe-Tipps, ausgeblendete Hilfen zurückholen
     function obSettingsCardHtml() {
@@ -20920,7 +21120,11 @@ ab PRO|from PRO|från PRO
       const active = currentPage === 'propertyDetail' ? 'properties' : currentPage;
       const items = section.pages.filter(([id]) => (id !== 'bookings' || bookingsEnabled()) && (!pageLocked(id) || id === active));
       if (items.length < 2) return '';
-      return `<nav class="section-tabs" aria-label="${escapeHtml(section.label)}">${items.map(([id, label]) => `<button type="button" class="${active === id ? 'active' : ''}" data-page="${id}" ${active === id ? 'aria-current="page"' : ''}>${escapeHtml(label)}</button>`).join('')}</nav>`;
+      // Am Handy höchstens vier Plätze: drei Reiter (der aktive immer dabei) und „Mehr“ für den Rest
+      const activeAt = items.findIndex(([id]) => id === active);
+      const keep = items.length <= 4 ? items.map((item, i) => i) : (activeAt > 2 ? [0, 1, activeAt] : [0, 1, 2]);
+      const more = items.length > 4 ? `<button type="button" class="section-more" data-sheet-open="section-more" aria-haspopup="dialog">Mehr${icon('chevron')}</button>` : '';
+      return `<nav class="section-tabs ${more ? 'has-more' : ''}" aria-label="${escapeHtml(section.label)}">${items.map(([id, label], i) => `<button type="button" class="${active === id ? 'active' : ''} ${keep.includes(i) ? '' : 'tab-overflow'}" data-page="${id}" ${active === id ? 'aria-current="page"' : ''}>${escapeHtml(label)}</button>`).join('')}${more}</nav>`;
     }
     // Unterzeilen der Menüeinträge unter „Mehr“
     const NAV_CAPTIONS = { dashboard: 'Startseite mit allem, was ansteht', portfolio: 'Alle Häuser im Vergleich', plans: 'FREE, PLUS, PRO und ULTIMATE', profile: 'Name, Kontakt und Husora-Konto', settings: 'Startseite, Darstellung, Daten & App', help: 'Fragen, Anleitungen und Kontakt', legal: 'Datenschutz, AGB und Impressum' };
@@ -21047,14 +21251,125 @@ ab PRO|from PRO|från PRO
       const menuOpen = document.getElementById('main-menu')?.classList.contains('open');
       // Die untere Leiste bleibt überall gleich; Seitenreiter stehen oben (viewTabsHtml).
       applyTabChoice(tabChoice); // Tarif kann sich nach dem Anmelden ändern
-      document.getElementById('tabbar')?.style.setProperty('grid-template-columns', `repeat(${TABBAR_ITEMS.length + 1}, 1fr)`);
-      const html = TABBAR_ITEMS.map(([page, label, iconName]) => `<button type="button" class="tab ${active === page ? 'active' : ''}" data-page="${page}" ${active === page ? 'aria-current="page"' : ''}>${icon(iconName)}<span>${label}</span>${page === 'tasks' && openCount ? `<i class="tab-badge">${openCount > 99 ? '99+' : openCount}</i>` : ''}</button>`).join('')
-        + `<button type="button" class="tab ${!active || menuOpen ? 'active-more' : ''}" data-tab-more aria-haspopup="true" aria-expanded="${menuOpen ? 'true' : 'false'}" aria-controls="main-menu">${icon('menu')}<span>Mehr</span></button>`;
-      bars.forEach((bar) => { bar.innerHTML = html; });
+      const items = TABBAR_ITEMS.map(([page, label, iconName]) => `<button type="button" class="tab ${active === page ? 'active' : ''}" data-page="${page}" ${active === page ? 'aria-current="page"' : ''}>${icon(iconName)}<span>${label}</span>${page === 'tasks' && openCount ? `<i class="tab-badge">${openCount > 99 ? '99+' : openCount}</i>` : ''}</button>`);
+      const moreBtn = `<button type="button" class="tab ${!active || menuOpen ? 'active-more' : ''}" data-tab-more aria-haspopup="true" aria-expanded="${menuOpen ? 'true' : 'false'}" aria-controls="main-menu">${icon('menu')}<span>Mehr</span></button>`;
+      const addBtn = quickAddItems().length ? `<button type="button" class="tab-add" data-sheet-open="add" aria-haspopup="dialog" aria-label="Neu anlegen">${icon('plus')}<span>Neu</span></button>` : '';
+      const mid = Math.min(2, items.length);
+      const barHtml = [...items.slice(0, mid), addBtn, ...items.slice(mid)].join('') + moreBtn;
+      document.getElementById('tabbar')?.style.setProperty('grid-template-columns', `repeat(${TABBAR_ITEMS.length + 1 + (addBtn ? 1 : 0)}, 1fr)`);
+      bars.forEach((bar) => { bar.innerHTML = bar.id === 'tabbar' ? barHtml : items.join('') + addBtn + moreBtn; });
       const nav = document.querySelector('#main-menu .nav');
       markLockedNav();
       if (nav?.dataset.grouped) applyMoreMenu(nav);
     }
+
+    // ===== Blatt von unten: Anlegen (+), Aktionen (⋯), Filter, weitere Reiter =====
+    // Ein Platz für alles, was man anlegt, und ein Muster für Aktionen an einem Eintrag (DESIGN.md → Bedienung).
+    function quickAddItems() {
+      const pid = escapeHtml((currentPage === 'propertyDetail' && selectedPropertyId) || properties[0]?.id || '');
+      return [
+        !pageLocked('tasks') && ['task', 'Aufgabe', 'Für dich oder einen Servicepartner', `data-action="new-task"`],
+        ['alert', 'Mangel melden', 'Etwas ist kaputt oder auffällig', `data-action="report-issue" data-source="Neu" data-property="${pid}"`],
+        bookingsEnabled() && !pageLocked('bookings') && ['calendar', 'Buchung', 'Gäste oder Eigennutzung eintragen', `data-action="new-booking"`],
+        !pageLocked('costs') && ['cost', 'Kosten', 'Rechnung oder Zahlung erfassen', `data-quick-add="cost"`],
+        !pageLocked('documents') && ['document', 'Dokument', 'Foto oder PDF ablegen', `data-quick-add="document"`]
+      ].filter(Boolean);
+    }
+    const sheetRow = (iconName, label, hint, attrs, tone = '') => `<button type="button" class="sheet-row ${tone}" ${attrs}><span class="sheet-row-icon">${icon(iconName)}</span><span class="sheet-row-text"><strong>${escapeHtml(label)}</strong>${hint ? `<small>${escapeHtml(hint)}</small>` : ''}</span></button>`;
+    const SHEETS = {
+      add: () => ({ title: 'Was möchtest du anlegen?', html: quickAddItems().map(([iconName, label, hint, attrs]) => sheetRow(iconName, label, hint, attrs)).join('') }),
+      task: (id) => {
+        const task = tasks.find((item) => String(item.id) === String(id));
+        if (!task) return null;
+        const done = taskStatus(task) === 'Erledigt';
+        const meta = [task.date ? fmtDate(task.date) : 'ohne Datum', taskStatus(task), singleHouse() ? '' : task.property].filter(Boolean).join(' · ');
+        return { title: task.title, html: `<p class="sheet-meta">${escapeHtml(meta)}</p><button type="button" class="primary-btn sheet-primary" data-complete-task="${task.id}">${icon(done ? 'undo' : 'check')}<span>${done ? 'Wieder öffnen' : 'Als erledigt markieren'}</span></button><div class="sheet-task">${taskControlsHtml(task)}</div>` };
+      },
+      'task-filter': () => ({ title: 'Aufgaben filtern', html: taskFilterSheetHtml() }),
+      'section-more': () => {
+        const section = navSectionOf(currentPage);
+        const nav = pageContent.querySelector('.section-tabs');
+        const rest = [...(nav?.querySelectorAll('button.tab-overflow[data-page]') || [])].map((button) => button.dataset.page);
+        if (!section || !rest.length) return null;
+        const label = (id) => section.pages.find(([key]) => key === id)?.[1] || id;
+        const iconOf = (id) => ({ documents: 'document', costs: 'cost', contracts: 'contract', meters: 'meter', emergency: 'shield', house3d: 'cube', properties: 'home' })[id] || 'arrow';
+        return { title: section.label, html: rest.map((id) => sheetRow(iconOf(id), label(id), NAV_CAPTIONS[id] || '', `data-page="${id}"`)).join('') };
+      },
+      house: (id) => {
+        const property = properties.find((item) => item.id === id);
+        if (!property) return null;
+        const pid = escapeHtml(property.id);
+        return { title: property.name, html: [
+          sheetRow('edit', 'Ferienhaus bearbeiten', 'Name, Adresse, Gebäudedaten', `data-action="edit-property" data-property="${pid}"`),
+          entitlements.can('house_model') && sheetRow('cube', '3D-Hausmodell', 'Bauteile und Kontrollen am Modell', `data-house-goto="house3d" data-property="${pid}"`),
+          sheetRow('document', 'Dokumente', 'Verträge, Pläne, Rechnungen, Fotos', `data-house-goto="documents" data-property="${pid}"`),
+          sheetRow('users', 'Servicepartner zuordnen', '', `data-action="manage-assigned-providers" data-property="${pid}"`),
+          sheetRow('note', 'Sanierung', 'Projekte und Verlauf', `data-house-goto="renovations" data-property="${pid}"`)
+        ].filter(Boolean).join('') };
+      }
+    };
+    let sheetState = null;
+    let sheetReturnFocus = null;
+    function sheetPaint() {
+      if (!sheetState) return false;
+      const def = SHEETS[sheetState.kind];
+      const content = def ? def(sheetState.id) : null;
+      if (!content) return false;
+      document.getElementById('sheet-title').textContent = content.title;
+      const body = document.getElementById('sheet-body');
+      const scroll = body.scrollTop;
+      body.innerHTML = content.html;
+      body.scrollTop = scroll;
+      return true;
+    }
+    function sheetOpen(kind, id) {
+      const layer = document.getElementById('sheet-layer');
+      if (!layer) return;
+      sheetState = { kind, id };
+      if (!sheetPaint()) { sheetState = null; return; }
+      sheetReturnFocus = document.activeElement;
+      layer.hidden = false;
+      document.body.classList.add('sheet-open');
+      requestAnimationFrame(() => { layer.classList.add('open'); layer.querySelector('.sheet-body button, .sheet-body select, .sheet-x')?.focus({ preventScroll: true }); });
+    }
+    function sheetClose() {
+      const layer = document.getElementById('sheet-layer');
+      if (!layer || layer.hidden) { sheetState = null; return; }
+      sheetState = null;
+      layer.classList.remove('open');
+      layer.hidden = true;
+      document.body.classList.remove('sheet-open');
+      if (sheetReturnFocus?.isConnected) sheetReturnFocus.focus({ preventScroll: true });
+      sheetReturnFocus = null;
+    }
+    // Nach jedem Neuzeichnen: offenes Blatt aktualisieren (z. B. Status geändert) oder schließen, wenn der Eintrag fehlt
+    function sheetRefresh() { if (sheetState && !sheetPaint()) sheetClose(); }
+    document.addEventListener('click', (event) => {
+      const opener = event.target.closest('[data-sheet-open]');
+      if (opener) { event.preventDefault(); sheetOpen(opener.dataset.sheetOpen, opener.dataset.id); return; }
+      if (event.target.closest('[data-sheet-close]')) { sheetClose(); return; }
+      if (event.target.closest('[data-task-filter-reset]')) { taskFilter = 'all'; taskPriorityFilter = 'all'; taskPropertyFilter = 'all'; taskView = 'list'; render(); return; }
+      const quick = event.target.closest('[data-quick-add]');
+      if (quick) {
+        sheetClose();
+        if (quick.dataset.quickAdd === 'cost') { costView = 'actual'; currentPage = 'costs'; render(); window.scrollTo(0, 0); setTimeout(() => document.querySelector('.cost-actual-card')?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 60); }
+        if (quick.dataset.quickAdd === 'document') { currentPage = 'documents'; render(); window.scrollTo(0, 0); document.getElementById('document-upload')?.click(); }
+        return;
+      }
+    });
+    // Eine Aktion im Blatt gewählt: Blatt zuerst schließen, die Aktion selbst läuft danach über die bestehenden Handler
+    document.addEventListener('click', (event) => {
+      if (event.target.closest('#sheet-body') && event.target.closest('[data-page], [data-action], [data-house-goto], [data-edit-task], [data-report-issue], [data-delete-task], [data-complete-task]')) sheetClose();
+    }, true);
+    document.addEventListener('change', (event) => {
+      if (event.target.id === 'task-property-filter-sheet') { taskPropertyFilter = event.target.value; render(); }
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !sheetState) return;
+      event.stopPropagation(); sheetClose();
+    }, true);
+    // Bildschirm breiter gezogen: Handy-Blatt schließen
+    window.matchMedia('(min-width: 761px)').addEventListener?.('change', (event) => { if (event.matches) sheetClose(); });
 
     // --- Bereiche der Startseite ---
     const DASH_SECTIONS = [

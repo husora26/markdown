@@ -41,3 +41,12 @@ Regler: Kreativität = sicher · Dichte = ausgewogen · Varianz = einheitlich ·
 - Untere Leiste ist in jedem Tarif gleich aufgebaut: Übersicht, Aufgaben, Kalender, Mehr (ab PLUS frei belegbar). Sie wechselt nie ihren Inhalt.
 - Bereiche einer Seite (z. B. Kosten: Übersicht/Ist/Plan, Einstellungen) stehen als Reiter oben unter der Überschrift (`.view-tabs`).
 - Startseite „Was steht an?“ zeigt höchstens 3 Punkte mit Ampel; die Glocke zählt dieselben Punkte.
+
+## Bedienung (Stand 2026-12)
+Ziel: Jeder Knopf ist sofort verständlich, und Handeln hat einen festen Platz. Gestaltungsschicht: Block `HUSORA-BEDIENUNG-2026-12` am Ende der Styles in `index.html`.
+1. **Drei Knopf-Arten:** Hauptknopf (grün gefüllt, höchstens einer pro Bildschirm), Nebenknopf (Umriss), Text-Link (grün, ohne Pfeil „→“).
+2. **Anlegen über „+“:** Am Handy in der Mitte der unteren Leiste, am Computer „Neu“ im Kopf, in jedem Tarif. Das Blatt zeigt nur, was der Tarif enthält (`quickAddItems()`). Eigene „… anlegen“-Knöpfe auf Seiten tragen am Handy `hide-compact`.
+3. **Aktionen an einem Eintrag über „⋯“:** öffnet das Blatt von unten (`data-sheet-open`, `SHEETS` in `index.html`). Der Hauptschritt (z. B. „Als erledigt markieren“) steht oben als Hauptknopf.
+4. **Höchstens zwei Ebenen:** Reiter oben (am Handy höchstens vier Plätze, nie seitwärts scrollen; der Rest unter „Mehr“), darunter höchstens drei Schnellfilter und „Filter“ für alles Weitere.
+5. **Hilfe als „?“ im Kopf** neben der Glocke, nicht als eigene Zeile auf der Seite.
+6. **Antippbar heißt: Zeile mit ›.** Zustände als ruhige Liste mit farbigem Punkt (rot überfällig, bernstein bald, grün in Ordnung); der Text sagt den Zustand zusätzlich.
