@@ -17613,8 +17613,7 @@ ab PRO|from PRO|från PRO
           head.insertAdjacentHTML('beforeend', '<span class="fold-chev" aria-hidden="true">▾</span>');
         }
         card.dataset.foldKey = key;
-        // Standard: zugeklappt, damit die Einstellungen eine kurze Liste sind (false = bewusst aufgeklappt).
-        const folded = st[key] !== false;
+        const folded = st[key] === true;
         card.classList.toggle('folded', folded);
         head.setAttribute('aria-expanded', String(!folded));
       });
@@ -17631,7 +17630,7 @@ ab PRO|from PRO|från PRO
     }).observe(document.getElementById('page-content') || document.body, { childList: true, subtree: true });
     function settingsFoldToggle(card) {
       const st = settingsFolds(); const key = card.dataset.foldKey;
-      st[key] = !card.classList.contains('folded');
+      if (st[key]) delete st[key]; else st[key] = true;
       settingsFoldSave(st); settingsFoldApply();
     }
     document.addEventListener('click', (event) => {
@@ -17639,7 +17638,7 @@ ab PRO|from PRO|från PRO
       if (all) {
         const cards = [...(document.getElementById(all.dataset.settingsFoldAll)?.querySelectorAll('.fold-card') || [])];
         const close = !cards.every((c) => c.classList.contains('folded'));
-        const st = settingsFolds(); cards.forEach((c) => { st[c.dataset.foldKey] = close; });
+        const st = settingsFolds(); cards.forEach((c) => { if (close) st[c.dataset.foldKey] = true; else delete st[c.dataset.foldKey]; });
         settingsFoldSave(st); settingsFoldApply(); return;
       }
       const head = event.target.closest('.fold-card > .fold-head');

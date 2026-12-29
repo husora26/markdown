@@ -56,6 +56,6 @@ Ziel: Jede Ansicht ist am Handy kurz und ruhig. Gestaltungsschicht: Block `HUSOR
 1. **Schrift am Handy eine Stufe kleiner** (bis 760 px): `--fs-2xs` 11 · `--fs-xs` 12 · `--fs-sm` 13 · `--fs-base` 14 · `--fs-md` 15 · `--fs-lg` 17 · `--fs-xl` 20 · `--fs-2xl` 23 px. Eingabefelder bleiben 16 px. Android vergrößert mit der Systemschrift ohnehin.
 2. **Keine doppelte Überschrift:** Steht der Seitentitel schon im Kopf, fallen große Überschrift und Überzeile weg (`.dup-title`), am Handy auch der Untertitel.
 3. **Erklärtexte über 60 Zeichen** (`.subtitle`, `.card-caption`, `.settings-hint`) sind am Handy ausgeblendet (`.long-hint`). Neue Erklärtexte deshalb kurz halten oder in die Hilfe „?“ legen.
-4. **Einstellungen starten zugeklappt;** jede Karte merkt sich, ob sie geöffnet wurde.
+4. **Einstellungen:** Karten lassen sich zuklappen („Alle zuklappen“), der Zustand bleibt je Gerät.
 5. **Arbeitsbereiche am Handy in einer Zeile** mit Kurznamen: Aufgaben · Kontrolle · Saison · Automatik.
 6. **Listen dichter:** Aufgabenkarten ohne Beschreibung (steht im Blatt), Bereiche der Startseite als eine zusammenhängende Liste.
