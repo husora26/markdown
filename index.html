@@ -5708,6 +5708,67 @@ html.dark .house-tile-head { color: color-mix(in srgb, var(--tone) 72%, #f2f2f2)
       .tabbar .tab span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     }
     /* ===== HUSORA-PARTNER-HANDY-2026-12-END ===== */
+    /* ===== HUSORA-KOMPAKT-2026-12 =====
+       Übersichtlicher am Handy: eine Schriftstufe kleiner, keine doppelte Seitenüberschrift, lange Erklärtexte aus,
+       kurze Reiter-Namen, dichtere Listen. Am Computer bleibt die Darstellung, wie sie ist. Regeln: DESIGN.md → Kompakt. */
+    .wa-short { display: none; }
+    /* Überall: Seitentitel steht schon im Kopf → keine zweite große Überschrift samt Überzeile */
+    .welcome:has(h1.dup-title) .eyebrow, .welcome h1.dup-title { display: none; }
+    .fold-card.folded > .fold-head .card-caption { display: none; }
+    @media (max-width: 760px) {
+      :root { --fs-2xs: 11px; --fs-xs: 12px; --fs-sm: 13px; --fs-base: 14px; --fs-md: 15px; --fs-lg: 17px; --fs-xl: 20px; --fs-2xl: 23px; }
+      /* Kopf der Seite: der Titel steht schon oben im Band */
+      .welcome .eyebrow, .welcome h1.dup-title, .long-hint { display: none !important; }
+      .welcome { margin-bottom: 12px; }
+      .welcome.welcome-empty { display: none; }
+      .welcome h1 { font-size: var(--fs-xl); }
+      .welcome .subtitle { margin-top: 4px; }
+      .fx-note { display: none; }
+      .currency-bar { margin-top: 6px; }
+      /* Arbeitsbereiche: eine Zeile mit vier kurzen Namen */
+      .work-areas { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: 0 0 14px; padding: 4px; }
+      .work-area { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 58px; padding: 6px 2px; text-align: center; }
+      .work-area-icon { width: 28px; height: 28px; }
+      .work-area-icon svg { width: 16px; height: 16px; }
+      .work-area-text strong { font-size: var(--fs-2xs); line-height: 1.2; overflow-wrap: normal; white-space: nowrap; }
+      .wa-long { display: none; }
+      .wa-short { display: inline; }
+      /* Rechtlicher Hinweis zur Hauskontrolle: eine Zeile, Rest unter „Mehr“ */
+      .inspection-disclaimer { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; position: relative; max-height: calc(2.7em + 12px); overflow: hidden; padding: 6px 52px 0 10px; border-bottom: 6px solid var(--amber-soft); font-size: var(--fs-xs); line-height: 1.35; }
+      .inspection-disclaimer svg { display: none; }
+      .inspection-disclaimer .text-btn { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); min-height: 32px; }
+      /* Karten und Listen dichter */
+      .card { border-radius: var(--r-md); }
+      .card-head { padding: 12px 14px; }
+      .tcard-list { gap: 8px; padding: 4px 10px 12px; }
+      .tcard { gap: 10px; padding: 10px 10px 10px 14px; }
+      .tcard-date { width: 42px; padding: 4px 0; }
+      .tcard-date strong { font-size: var(--fs-md); }
+      .tcard-date span { font-size: var(--fs-2xs); }
+      .tcard-desc { display: none; }
+      .tcard-chips { gap: 4px; margin-top: 4px; }
+      /* Startseite: Bereiche als eine zusammenhängende Liste statt einzelner Kästen */
+      .dash-sections > * { margin: 0 0 8px; }
+      .dash-sections > .dash-section.collapsed { margin: 0; border-radius: 0; border-top-width: 0; box-shadow: none; }
+      .dash-sections > .dash-section.collapsed:first-child, .dash-sections > :not(.collapsed) + .dash-section.collapsed { border-top-width: 1px; border-radius: var(--r-md) var(--r-md) 0 0; }
+      .dash-sections > .dash-section.collapsed:last-child, .dash-sections > .dash-section.collapsed:has(+ :not(.collapsed)) { border-radius: 0 0 var(--r-md) var(--r-md); margin-bottom: 8px; }
+      .dash-sections > .dash-section.collapsed:first-child:last-child { border-radius: var(--r-md); }
+      .dash-section.collapsed .card-head { padding: 10px 54px 10px 14px; }
+      .dash-sections-bar { margin-top: 16px; }
+      /* Einstellungen: Gruppen-Kopf knapper */
+      .settings-group-head { margin-bottom: 8px; }
+      .welcome:has(h1.dup-title) .subtitle { display: none; }
+      body.is-sub #page-content { padding-top: 14px; }
+      /* Vorlagen: nur ein Hauptknopf pro Bildschirm, hier Umriss-Knöpfe */
+      .template-item .primary-btn { border: 1px solid var(--green); color: var(--green); background: transparent; box-shadow: none; }
+      html.dark .template-item .primary-btn { color: #cfe3d6; border-color: #cfe3d6; }
+      /* Schnellfilter passen in eine Zeile; „Filter“ nur als Symbol */
+      .task-quick { flex-wrap: wrap; gap: 4px; }
+      .task-quick .fchip { flex: 0 0 auto; padding: 0 9px; }
+      .task-quick .task-filter-btn { flex: 0 0 44px; justify-content: center; padding: 0; }
+      .task-quick .task-filter-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    }
+    /* ===== HUSORA-KOMPAKT-2026-12-END ===== */
   </style>
 </head>
 <body>
@@ -14812,6 +14873,7 @@ ab PRO|from PRO|från PRO
       if (uiState) { uiRestore(pageContent, uiState); if (Math.abs(window.scrollY - uiScrollY) > 2) window.scrollTo(0, uiScrollY); }
       if (currentPage === 'dashboard') { enhanceDashboardSections(); applySimpleHome(); }
       enhanceWorkPages();
+      try { compactPage(); } catch (error) { /* nur Darstellung */ }
       try { hubSetPolling(); hubUpdateBadge(); } catch (error) { /* Partner-Portal noch nicht geladen */ }
       if (currentPage === 'house3d') fitHouseScene();
       if (currentPage === 'propertyDetail') initPropertyMap();
@@ -17551,7 +17613,8 @@ ab PRO|from PRO|från PRO
           head.insertAdjacentHTML('beforeend', '<span class="fold-chev" aria-hidden="true">▾</span>');
         }
         card.dataset.foldKey = key;
-        const folded = st[key] === true;
+        // Standard: zugeklappt, damit die Einstellungen eine kurze Liste sind (false = bewusst aufgeklappt).
+        const folded = st[key] !== false;
         card.classList.toggle('folded', folded);
         head.setAttribute('aria-expanded', String(!folded));
       });
@@ -17568,7 +17631,7 @@ ab PRO|from PRO|från PRO
     }).observe(document.getElementById('page-content') || document.body, { childList: true, subtree: true });
     function settingsFoldToggle(card) {
       const st = settingsFolds(); const key = card.dataset.foldKey;
-      if (st[key]) delete st[key]; else st[key] = true;
+      st[key] = !card.classList.contains('folded');
       settingsFoldSave(st); settingsFoldApply();
     }
     document.addEventListener('click', (event) => {
@@ -17576,7 +17639,7 @@ ab PRO|from PRO|från PRO
       if (all) {
         const cards = [...(document.getElementById(all.dataset.settingsFoldAll)?.querySelectorAll('.fold-card') || [])];
         const close = !cards.every((c) => c.classList.contains('folded'));
-        const st = settingsFolds(); cards.forEach((c) => { if (close) st[c.dataset.foldKey] = true; else delete st[c.dataset.foldKey]; });
+        const st = settingsFolds(); cards.forEach((c) => { st[c.dataset.foldKey] = close; });
         settingsFoldSave(st); settingsFoldApply(); return;
       }
       const head = event.target.closest('.fold-card > .fold-head');
@@ -19487,6 +19550,31 @@ ab PRO|from PRO|från PRO
     };
     function inspectionDisclaimerText() { return 'Eine in Husora dokumentierte Hauskontrolle ersetzt keine gesetzlich vorgeschriebene, fachkundige oder regelmäßig vorgeschriebene Prüfung, Wartung oder Begutachtung.'; }
     function sensitiveRe() { return /elektr|strom|sicherung|gas|kamin|ofen|feuerst|schornstein|trinkwasser|wasserleit|statik|tragend|dach|brand|rauchmelder/i; }
+    // ===== HUSORA-KOMPAKT-2026-12 =====
+    // Weniger Text auf kleinen Bildschirmen: Seitenüberschrift, die schon im Kopf steht, und lange Erklärtexte
+    // bekommen Klassen, die am Handy ausgeblendet werden (CSS-Block HUSORA-KOMPAKT-2026-12). Am Computer bleibt alles sichtbar.
+    const COMPACT_HINT_LEN = 60;
+    function compactPage(root = pageContent) {
+      const headTitle = (document.querySelector('#page-bar .page-bar-title')?.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
+      root.querySelectorAll('.welcome h1:not(.dash-hello)').forEach((h1) => {
+        const text = h1.textContent.replace(/\s+/g, ' ').trim().toLowerCase();
+        h1.classList.toggle('dup-title', !!text && headTitle.includes(text));
+      });
+      // Kopf ohne sichtbaren Inhalt (am Handy) ganz weglassen, damit kein leerer Abstand bleibt
+      root.querySelectorAll('.welcome').forEach((welcome) => {
+        const dup = !!welcome.querySelector('h1.dup-title');
+        const keep = [...welcome.querySelectorAll(':scope > div > *, :scope > *:not(div), .welcome-actions > *')].some((node) => {
+          if (node.matches('.eyebrow, .dup-title, .long-hint, .back-link, .back-btn, [data-action="go-back"], .hide-compact, .welcome-actions')) return false;
+          if (dup && node.matches('.subtitle')) return false;
+          return true;
+        });
+        welcome.classList.toggle('welcome-empty', !keep);
+      });
+      root.querySelectorAll('.welcome .subtitle, .card-caption, .settings-hint, .settings-group-head p, .empty-state span').forEach((node) => {
+        if (node.closest('.dash-summary, .tcard, .sheet')) return;
+        node.classList.toggle('long-hint', node.textContent.trim().length > COMPACT_HINT_LEN);
+      });
+    }
     function inspectionDisclaimerHtml() { return `<p class="inspection-disclaimer">${icon('alert')} ${escapeHtml(inspectionDisclaimerText())} <button type="button" class="text-btn" data-legal-open="liability">Mehr</button></p>`; }
     function sensitiveBadgeHtml(text) { return sensitiveRe().test(String(text || '')) ? '<em class="sensitive-badge" title="Fachprüfung durch zugelassenen Fachbetrieb nötig">Dokumentation – keine Fachprüfung</em>' : ''; }
     // ----- Kostenpflichtige Schritte eindeutig bestätigen -----
@@ -21570,10 +21658,10 @@ ab PRO|from PRO|från PRO
     });
     // ===== Serviceaufgaben, Hauskontrolle, Saison-Checklisten und Automatisierung klar getrennt =====
     const WORK_AREAS = [
-      ['tasks', 'Serviceaufgaben', 'Arbeiten planen und vergeben', 'task'],
-      ['inspections', 'Hauskontrolle', 'Haus regelmäßig prüfen lassen', 'inspection'],
-      ['seasons', 'Saison-Checklisten', 'Winter- und Frühjahrsvorbereitung', 'snow'],
-      ['automation', 'Automatisierung', 'Regeln, nach denen Husora plant', 'bolt']
+      ['tasks', 'Serviceaufgaben', 'Arbeiten planen und vergeben', 'task', 'Aufgaben'],
+      ['inspections', 'Hauskontrolle', 'Haus regelmäßig prüfen lassen', 'inspection', 'Kontrolle'],
+      ['seasons', 'Saison-Checklisten', 'Winter- und Frühjahrsvorbereitung', 'snow', 'Saison'],
+      ['automation', 'Automatisierung', 'Regeln, nach denen Husora plant', 'bolt', 'Automatik']
     ];
     function workAreaStatus(page) {
       const property = properties.find((item) => item.id === inspectionProperty) || properties[0];
@@ -21584,7 +21672,7 @@ ab PRO|from PRO|från PRO
       return '';
     }
     function workAreaNavHtml() {
-      return `<nav class="work-areas" aria-label="Arbeitsbereiche">${WORK_AREAS.map(([page, label, sub, iconName]) => `<button type="button" class="work-area ${currentPage === page ? 'active' : ''}" data-page="${page}" ${currentPage === page ? 'aria-current="page"' : ''}><span class="work-area-icon">${icon(iconName)}</span><span class="work-area-text"><strong>${label}</strong><small>${sub}</small></span><span class="work-area-status">${escapeHtml(workAreaStatus(page))}</span></button>`).join('')}</nav>`;
+      return `<nav class="work-areas" aria-label="Arbeitsbereiche">${WORK_AREAS.map(([page, label, sub, iconName, short]) => `<button type="button" class="work-area ${currentPage === page ? 'active' : ''}" data-page="${page}" ${currentPage === page ? 'aria-current="page"' : ''}><span class="work-area-icon">${icon(iconName)}</span><span class="work-area-text"><strong><span class="wa-long">${label}</span><span class="wa-short">${short}</span></strong><small>${sub}</small></span><span class="work-area-status">${escapeHtml(workAreaStatus(page))}</span></button>`).join('')}</nav>`;
     }
 
     // --- Saison-Checklisten ---

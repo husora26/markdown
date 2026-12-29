@@ -50,3 +50,12 @@ Ziel: Jeder Knopf ist sofort verständlich, und Handeln hat einen festen Platz. 
 4. **Höchstens zwei Ebenen:** Reiter oben (am Handy höchstens vier Plätze, nie seitwärts scrollen; der Rest unter „Mehr“), darunter höchstens drei Schnellfilter und „Filter“ für alles Weitere.
 5. **Hilfe als „?“ im Kopf** neben der Glocke, nicht als eigene Zeile auf der Seite.
 6. **Antippbar heißt: Zeile mit ›.** Zustände als ruhige Liste mit farbigem Punkt (rot überfällig, bernstein bald, grün in Ordnung); der Text sagt den Zustand zusätzlich.
+
+## Kompakt (Stand 2026-12)
+Ziel: Jede Ansicht ist am Handy kurz und ruhig. Gestaltungsschicht: Block `HUSORA-KOMPAKT-2026-12` am Ende der Styles, dazu `compactPage()` nach jedem Zeichnen.
+1. **Schrift am Handy eine Stufe kleiner** (bis 760 px): `--fs-2xs` 11 · `--fs-xs` 12 · `--fs-sm` 13 · `--fs-base` 14 · `--fs-md` 15 · `--fs-lg` 17 · `--fs-xl` 20 · `--fs-2xl` 23 px. Eingabefelder bleiben 16 px. Android vergrößert mit der Systemschrift ohnehin.
+2. **Keine doppelte Überschrift:** Steht der Seitentitel schon im Kopf, fallen große Überschrift und Überzeile weg (`.dup-title`), am Handy auch der Untertitel.
+3. **Erklärtexte über 60 Zeichen** (`.subtitle`, `.card-caption`, `.settings-hint`) sind am Handy ausgeblendet (`.long-hint`). Neue Erklärtexte deshalb kurz halten oder in die Hilfe „?“ legen.
+4. **Einstellungen starten zugeklappt;** jede Karte merkt sich, ob sie geöffnet wurde.
+5. **Arbeitsbereiche am Handy in einer Zeile** mit Kurznamen: Aufgaben · Kontrolle · Saison · Automatik.
+6. **Listen dichter:** Aufgabenkarten ohne Beschreibung (steht im Blatt), Bereiche der Startseite als eine zusammenhängende Liste.
