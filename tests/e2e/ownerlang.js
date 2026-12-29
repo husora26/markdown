@@ -29,7 +29,12 @@ const { SP } = require('./env'); const OUT = SP + '/audit/ownerlang'; fs.mkdirSy
     for (const m of mustNot) if (t.toLowerCase().includes(m.toLowerCase())) throw new Error(`noch deutsch: „${m}“`);
   };
   await step('Startseite auf Englisch', async () => { await checkPage('dashboard', ['overdue'], ['Was steht an?', 'Aufgaben sind überfällig']); await p.screenshot({ path: OUT + '/1-start-en.png' }); });
-  await step('Kosten auf Englisch (Muster mit Jahr)', async () => checkPage('costs', ['actual 20', 'annual planning'], ['ist 20', 'jahresplanung']));
+  await step('Kosten auf Englisch (Muster mit Jahr)', async () => {
+    await checkPage('costs', ['actual 20'], ['ist 20', 'jahresplanung']);
+    // Die Überzeile ist am Handy ausgeblendet (Titel steht schon im Kopf), wird aber trotzdem übersetzt
+    const eyebrow = await p.evaluate(() => document.querySelector('#page-content .welcome .eyebrow')?.textContent || '');
+    if (!/annual planning/i.test(eyebrow)) throw new Error(`Überzeile „${eyebrow}“`);
+  });
   await step('Aufgaben auf Englisch, Datum mit englischem Monat', async () => {
     await go('tasks'); const t = await text(); if (/\d (Okt|Dez|März|Mai)\b/.test(t)) throw new Error('deutscher Monat'); if (t.includes('Als erledigt markieren')) throw new Error('deutsch');
   });
