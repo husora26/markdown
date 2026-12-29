@@ -72,7 +72,9 @@ const sql = (q) => execSync(`psql postgresql://postgres:postgres@127.0.0.1:54322
     if (!item) throw new Error('kein Eintrag'); return item.slice(0, 120);
   });
   await step('Klick außerhalb schließt das Panel', async () => {
-    await H.mouse.click(200, 600); await H.waitForTimeout(100);
+    // Wirklich außerhalb klicken: unterhalb des Panels (bei vielen Gesprächen reicht es bis weit nach unten)
+    const y = await H.evaluate(() => Math.min(Math.round(document.getElementById('msg-panel').getBoundingClientRect().bottom) + 40, innerHeight - 120));
+    await H.mouse.click(200, y); await H.waitForTimeout(100);
     if (await H.evaluate(() => document.getElementById('msg-panel').classList.contains('open'))) throw new Error('noch offen'); return 'geschlossen';
   });
   await step('Eintrag antippen → Gespräch öffnet, gelesen, Zähler weg', async () => {
