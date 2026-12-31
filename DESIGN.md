@@ -59,3 +59,10 @@ Ziel: Jede Ansicht ist am Handy kurz und ruhig. Gestaltungsschicht: Block `HUSOR
 4. **Einstellungen:** Karten lassen sich zuklappen („Alle zuklappen“), der Zustand bleibt je Gerät.
 5. **Arbeitsbereiche am Handy in einer Zeile** mit Kurznamen: Aufgaben · Kontrolle · Saison · Automatik.
 6. **Listen dichter:** Aufgabenkarten ohne Beschreibung (steht im Blatt), Bereiche der Startseite als eine zusammenhängende Liste.
+
+## Hochladen (Stand 2026-12)
+Jeder Knopf zum Hochladen oder Einlesen einer Datei ist ein **kleiner grüner Knopf mit „+“**, wie „Vertrag hinzufügen“ bei Verträge: `class="primary-btn upload-btn"`, Block `HUSORA-UPLOAD-2026-12`.
+1. Nie volle Breite, kein gestrichelter Kasten, kein sichtbares Datei-Feld des Browsers. Das `<input type="file">` liegt im Knopf (`hidden`, oder `class="upload-input"`, wenn es `required` ist).
+2. Kurze Beschriftung: „Dateien hochladen“, „PDF auswählen“, „Foto aufnehmen“. Ein Hinweis (Formate, optional) steht klein daneben.
+3. Steht der Knopf in einem Formular, zeigt `<small class="upload-name">` in derselben `.upload-field` den gewählten Dateinamen.
+4. Ausnahmen: Foto-Kachel einer Buchung (das Bild selbst ist der Knopf) und die Büroklammer 📎 im Chat.
