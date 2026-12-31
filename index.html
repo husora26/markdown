@@ -442,6 +442,11 @@
     .inspection-archive-note { padding: 0 18px 13px; color: var(--muted); font-size: var(--fs-2xs); line-height: 1.5; }
     .inspection-status { padding: 11px 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: var(--fs-xs); }
     .section-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 20px 0 13px; }
+    .section-toolbar > label { display: grid; gap: 4px; min-width: 0; max-width: 100%; }
+    .section-toolbar .filter-select { width: 100%; min-width: 0; max-width: 100%; text-overflow: ellipsis; }
+    .house-add-card { margin: 0 0 16px; }
+    .doc-upload-card + .automation-summary { margin-top: 16px; }
+    .house-add-zone { width: 100%; font: inherit; color: inherit; text-align: left; }
     .search { position: relative; min-width: 200px; }
     .search svg { position: absolute; top: 10px; left: 11px; width: 15px; height: 15px; color: #8b938c; }
     .search input, .filter-select { height: 36px; border: 1px solid var(--line); border-radius: var(--r-sm); outline: none; color: var(--ink); background: white; font-size: var(--fs-sm); }
@@ -6840,6 +6845,11 @@ Antworten auf häufige Fragen, Erste Schritte und Kontakt.|Answers to frequent q
 Anzahl Ferienhäuser|Number of holiday homes|Antal fritidshus
 Archiv der Prüfprotokolle|Inspection report archive|Arkiv över tillsynsprotokoll
 Art der Dokumente|Document type|Dokumenttyp
+Art der Eingabe|Input method|Inmatningssätt
+Manuell eingeben|Enter manually|Ange manuellt
+Automatisch importieren (Inserat-Link)|Import automatically (listing link)|Importera automatiskt (annonslänk)
+Tippen zum Anlegen · Daten selbst eintragen oder aus einem Inserat-Link übernehmen|Tap to add · enter details yourself or take them from a listing link|Tryck för att lägga till · ange uppgifter själv eller hämta från en annonslänk
+Tippen zum Anlegen · Daten selbst eintragen|Tap to add · enter details yourself|Tryck för att lägga till · ange uppgifter själv
 Art der Meldung|Type of message|Typ av meddelande
 Auch die Daten auf diesem Gerät löschen|Also delete the data on this device|Radera även data på denna enhet
 Auf der Karte anzeigen|Show on map|Visa på kartan
@@ -9791,6 +9801,7 @@ ab PRO|from PRO|från PRO
     const visibleStays = () => (bookingsEnabled() ? bookings : bookings.filter(isOwnerStay));
     const staysLabel = () => (bookingsEnabled() ? 'Buchungen' : 'Eigennutzung');
     const singleHouse = () => Number(profileData.houseCount) === 1;
+    let houseAddMode = 'manual';
     // Früher gekaufte Pro-Lizenzen (Einmalkauf, localStorage 'stugliv-pro') zählen weiter als Tarif PRO.
     const FREE_HOUSE_LIMIT = 1;
     let proState = null;
@@ -11709,13 +11720,22 @@ ab PRO|from PRO|från PRO
       return facts.length ? `<dl class="house-facts">${facts.map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl>` : '<p class="house-facts-empty">Noch keine Gebäudedaten – über „Bearbeiten“ ergänzen.</p>';
     }
     const propertiesPage = () => propertiesPageInner() + archivedPropertiesHtml();
+    // Ferienhaus hinzufügen: gleiche Optik wie „Dateien hochladen“, Art der Eingabe direkt darunter wählbar.
+    document.addEventListener('change', (event) => { if (event.target.id === 'house-add-mode') houseAddMode = event.target.value === 'import' ? 'import' : 'manual'; });
+    function houseAddCardHtml() {
+      const canImport = entitlements.can('listing_import');
+      const title = properties.length ? 'Weiteres Ferienhaus hinzufügen' : 'Ferienhaus hinzufügen';
+      return `<section class="card doc-upload-card house-add-card"><div class="doc-dropzone house-add-zone"><button type="button" class="primary-btn upload-btn" data-action="add-property-direct">${icon('plus')} ${title}</button><small>Daten selbst eintragen${canImport ? ' oder aus einem Inserat-Link übernehmen' : ''}</small></div>
+        ${canImport ? `<label class="doc-upload-type"><span class="form-label">Art der Eingabe</span><select class="form-control" id="house-add-mode"><option value="manual" ${houseAddMode === 'manual' ? 'selected' : ''}>Manuell eingeben</option><option value="import" ${houseAddMode === 'import' ? 'selected' : ''}>Automatisch importieren (Inserat-Link)</option></select></label>` : ''}</section>`;
+    }
     function propertiesPageInner() {
       const statuses = Object.fromEntries(properties.map((property) => [property.id, houseStatus(property)]));
       const conditionClass = (condition) => (/dringend/i.test(condition) ? 'alert' : /sanierungsbedarf|kleinere/i.test(condition) ? 'warn' : /gut/i.test(condition) ? 'ok' : 'neutral');
       const year = new Date().getFullYear();
       const yearActual = expenses.filter((expense) => expenseYear(expense) === String(year) && properties.some((property) => property.id === expense.propertyId)).reduce((sum, expense) => sum + Number(expense.amount), 0);
       const portfolio = singleHouse() ? '' : `<section class="automation-summary portfolio-kpis"><div><strong>${properties.length}</strong><span>Ferienhäuser</span></div>${bookingsEnabled() ? `<div><strong>${properties.filter((property) => statuses[property.id].busy).length}</strong><span>heute belegt</span></div>` : ''}<div><strong>${properties.reduce((sum, property) => sum + statuses[property.id].overdue, 0)}</strong><span>überfällige Aufgaben</span></div><div><strong>${properties.reduce((sum, property) => sum + statuses[property.id].issues, 0)}</strong><span>offene Mängel</span></div><div><strong>${escapeHtml(formatCost(yearActual))}</strong><span>Ist-Kosten ${year}</span></div></section>`;
-      return `<div class="welcome"><div><p class="eyebrow">${escapeHtml([...new Set(properties.map((item) => item.region).filter(Boolean))].slice(0, 3).join(' · ') || 'Schweden')}</p><h1>${singleHouse() ? 'Mein Ferienhaus' : 'Ferienhäuser'}</h1><p class="subtitle">${singleHouse() ? 'Dein Ferienhaus' : 'Alle Häuser'} mit Belegung, offenen Aufgaben, Kontrollen, Mängeln und Kosten auf einen Blick.</p></div>${isPro() && !singleHouse() ? `<button class="secondary-btn" data-action="add-property">${icon('plus')} Ferienhaus hinzufügen</button>` : ''}</div>
+      return `<div class="welcome"><div><p class="eyebrow">${escapeHtml([...new Set(properties.map((item) => item.region).filter(Boolean))].slice(0, 3).join(' · ') || 'Schweden')}</p><h1>${singleHouse() ? 'Mein Ferienhaus' : 'Ferienhäuser'}</h1><p class="subtitle">${singleHouse() ? 'Dein Ferienhaus' : 'Alle Häuser'} mit Belegung, offenen Aufgaben, Kontrollen, Mängeln und Kosten auf einen Blick.</p></div></div>
+        ${isPro() ? houseAddCardHtml() : ''}
         ${portfolio}
         <div class="house-grid ${singleHouse() ? 'single' : ''}">${properties.map((rawProperty) => {
           const property = propertyWithDefaults(rawProperty);
@@ -11739,7 +11759,6 @@ ab PRO|from PRO|från PRO
             </div>
           </article>`;
         }).join('')}</div>
-        ${isPro() && singleHouse() ? `<div class="house-add-row"><button class="secondary-btn" data-action="add-property">${icon('plus')} Weiteres Ferienhaus hinzufügen</button></div>` : ''}
         <details class="card house-settings-details"><summary><span><strong>Nutzung & Anzahl der Ferienhäuser</strong><small>${profileData.usage === 'self' ? 'Nur Eigennutzung' : 'Eigennutzung und Vermietung'} · ${properties.length} ${properties.length === 1 ? 'Haus' : 'Häuser'}</small></span>${icon('edit')}</summary>${houseSettingsCard()}</details>`;
     }
     // Automatische Zuordnung (ULTIMATE): je Bereich, der noch keinen Partner hat, den nächstgelegenen Servicepartner im Umkreis wählen
@@ -11945,7 +11964,6 @@ ab PRO|from PRO|från PRO
       const assignedProviders = providers.filter((provider) => (servicePartnerAssignments[property.id] || []).includes(provider.id));
       const partnerSummary = assignedProviders.length ? assignedProviders.map((provider) => provider.name).join(', ') : 'Keine Servicepartner zugeordnet';
       return `<div class="welcome"><div><p class="eyebrow">Objektverwaltung · ${escapeHtml(property.region || 'Schweden')}</p><h1>${escapeHtml(property.name)}</h1><p class="subtitle">${escapeHtml(property.address)}</p>${inspectionStatusBadge(property.id)}</div></div>
-        <section class="card house-glance"><div class="card-head"><div><h2 class="card-title">Auf einen Blick</h2><p class="card-caption">Aktueller Stand – antippen für Details</p></div><div class="house-card-actions">${entitlements.can('house_model') ? `<button type="button" class="secondary-btn" data-house-goto="house3d" data-property="${escapeHtml(property.id)}">${icon('cube')} 3D-Modell</button>` : ''}<button type="button" class="secondary-btn" data-house-goto="documents" data-property="${escapeHtml(property.id)}">${icon('document')} Dokumente</button></div></div><div class="house-glance-body">${houseTilesHtml(property)}</div></section>
         ${(() => {
           const photos = propertyPhotos(property);
           const gallery = photos.length ? `<div class="detail-gallery ${photos.length > 1 ? 'multi' : ''}"><button type="button" class="detail-photo-main" data-lightbox-open="photos" data-index="0" aria-label="Foto groß anzeigen"><img src="${escapeHtml(photos[0])}" alt="Hausfoto: ${escapeHtml(property.name)}"><span class="photo-zoom">${icon('search')} Vergrößern</span></button>${photos.length > 1 ? `<div class="detail-photo-thumbs count-${Math.min(4, photos.length - 1)}">${photos.slice(1, 5).map((src, index) => `<button type="button" data-lightbox-open="photos" data-index="${index + 1}" aria-label="Foto ${index + 2} groß anzeigen"><img src="${escapeHtml(src)}" alt="">${index === 3 && photos.length > 5 ? `<span>+${photos.length - 5}</span>` : ''}</button>`).join('')}</div>` : ''}</div>` : '<p class="property-notes" style="margin:0 0 12px">Noch kein Foto – über „Bearbeiten“ hinzufügen.</p>';
@@ -12869,9 +12887,9 @@ ab PRO|from PRO|från PRO
       };
       return `<div class="welcome"><div><p class="eyebrow">${singleHouse() ? 'Unterlagen für dein Ferienhaus' : 'Unterlagen je Ferienhaus'}</p><h1>Dokumente</h1><p class="subtitle">Rechnungen, Prüfprotokolle, Angebote und Verträge an einem Ort. Rechnungen liest Husora aus und bucht sie als Kosten beim Haus.</p></div></div>
         ${singleHouse() ? '' : `<div class="section-toolbar"><label><span class="form-label">Ferienhaus</span><select id="documents-property" class="filter-select" aria-label="Ferienhaus für Dokumente wählen">${properties.map((item) => `<option value="${escapeHtml(item.id)}" ${item.id === property.id ? 'selected' : ''}>${escapeHtml(item.name)} · ${escapeHtml(item.region)}</option>`).join('')}</select></label></div>`}
-        <section class="automation-summary"><div><strong>${all.length}</strong><span>Dokumente · ${escapeHtml(property.name)}</span></div><div><strong>${escapeHtml(formatCost(yearTotal))}</strong><span>Rechnungen ${year} in den Kosten</span></div><div><strong>${openInvoices}</strong><span>${openInvoices === 1 ? 'Rechnung' : 'Rechnungen'} noch nicht übernommen</span></div></section>
         <section class="card doc-upload-card"><label class="doc-dropzone" id="doc-dropzone"><input id="document-upload" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp" hidden><span class="primary-btn upload-btn">${icon('plus')} Dateien hochladen</span><small>PDF, JPG, PNG, WebP · auch per Ziehen &amp; Ablegen</small></label>
           <label class="doc-upload-type"><span class="form-label">Art der Dokumente</span><select class="form-control" id="doc-upload-category"><option value="auto" ${docUploadCategory === 'auto' ? 'selected' : ''}>Automatisch erkennen (Dateiname)</option>${DOC_CATEGORIES.map((category) => `<option value="${category.id}" ${docUploadCategory === category.id ? 'selected' : ''}>${escapeHtml(category.single)}</option>`).join('')}</select></label></section>
+        <section class="automation-summary"><div><strong>${all.length}</strong><span>Dokumente · ${escapeHtml(property.name)}</span></div><div><strong>${escapeHtml(formatCost(yearTotal))}</strong><span>Rechnungen ${year} in den Kosten</span></div><div><strong>${openInvoices}</strong><span>${openInvoices === 1 ? 'Rechnung' : 'Rechnungen'} noch nicht übernommen</span></div></section>
         <div class="doc-filters" role="tablist" aria-label="Dokumente filtern"><button type="button" class="doc-filter ${docFilter === 'all' ? 'active' : ''}" data-doc-filter="all">Alle <i>${all.length}</i></button>${DOC_CATEGORIES.filter((category) => counts[category.id] || docFilter === category.id || category.id === 'invoice' || category.id === 'protocol').map((category) => `<button type="button" class="doc-filter ${docFilter === category.id ? 'active' : ''}" data-doc-filter="${category.id}">${escapeHtml(category.label)} <i>${counts[category.id]}</i></button>`).join('')}</div>
         <div class="doc-grid">${visible.length ? visible.map(card).join('') : `<div class="empty card">${docFilter === 'all' ? 'Für dieses Ferienhaus sind noch keine Dokumente gespeichert.' : `Keine ${escapeHtml(docCategory(docFilter).label)} vorhanden.`}</div>`}</div>
         <p class="source-note">${cloudSignedIn() ? 'Die Dateien liegen auf diesem Gerät und werden mit deinem Husora-Konto in der Cloud gesichert.' : 'Ohne Husora-Konto werden die Dateien nur in diesem Browser gespeichert (insgesamt ca. 5 MB).'} Zum Auslesen werden pdf.js bzw. die Texterkennung Tesseract geladen; der Inhalt der Rechnung verlässt dabei dein Gerät nicht.</p>`;
@@ -15552,6 +15570,11 @@ ab PRO|from PRO|från PRO
         return;
       }
       if (action === 'add-property') openAddChoice();
+      if (action === 'add-property-direct') {
+        if (!canAddProperty()) openAddChoice();
+        else if ((document.getElementById('house-add-mode')?.value || 'manual') === 'import' && entitlements.can('listing_import')) openImportModal();
+        else openPropertyModal();
+      }
       if (action === 'open-pro') { currentPage = 'plans'; render(); }
       if (action === 'edit-property') {
         const property = properties.find((item) => item.id === event.target.closest('[data-action]').dataset.property);
